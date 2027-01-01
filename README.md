@@ -6,6 +6,11 @@
 
 <br/>
 
+<!-- PROFILE PHOTO -->
+<img src="./ibrahim-cyber.webp" width="280" alt="Mohd Ibrahim - Cybersecurity Profile"/>
+
+<br/>
+
 <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=19&duration=2800&pause=900&color=00E5FF&center=true&vCenter=true&width=750&lines=Cybersecurity+Enthusiast+%F0%9F%94%90;Exploring+SOC+%26+Threat+Detection;Networking+%7C+Linux+%7C+Security;Learning+by+Building+%26+Breaking;Building+a+More+Secure+Digital+World" />
 
 <br/>
@@ -133,7 +138,11 @@ Security-focused log analysis project.
 </td>
 <td width="50%">
 
+### ☁️ Cloud & Development
 
+Exploring cloud infrastructure and development through practical projects and hands-on learning.
+
+**Focus:** OCI, AWS, Azure and DevOps.
 
 </td>
 </tr>
