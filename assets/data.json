@@ -3,12 +3,11 @@
   "login": "mohd-ibrahim-prog",
   "followers": 1,
   "following": 2,
-  "repos": 7,
-  "public_repos_total": 9,
+  "repos": 4,
   "stars": 0,
   "joined": 2026,
-  "contributions": 71,
-  "active_days": 21,
+  "contributions": 53,
+  "active_days": 15,
   "days": [
     [
       "2025-12-28",
@@ -388,7 +387,7 @@
     ],
     [
       "2026-04-01",
-      1
+      0
     ],
     [
       "2026-04-02",
@@ -508,15 +507,15 @@
     ],
     [
       "2026-05-01",
-      1
+      0
     ],
     [
       "2026-05-02",
-      6
+      0
     ],
     [
       "2026-05-03",
-      2
+      0
     ],
     [
       "2026-05-04",
@@ -760,7 +759,7 @@
     ],
     [
       "2026-07-03",
-      1
+      0
     ],
     [
       "2026-07-04",
@@ -1140,7 +1139,7 @@
     ],
     [
       "2026-10-06",
-      5
+      0
     ],
     [
       "2026-10-07",
@@ -1244,7 +1243,7 @@
     ],
     [
       "2026-11-01",
-      8
+      3
     ],
     [
       "2026-11-02",
@@ -1492,7 +1491,7 @@
     ],
     [
       "2027-01-02",
-      1
+      4
     ]
   ],
   "languages": [
@@ -1519,7 +1518,7 @@
     [
       "CSS",
       0.0234,
-      "#563d7c"
+      "#663399"
     ],
     [
       "PowerShell",
@@ -1530,7 +1529,7 @@
   "pinned": [
     {
       "name": "CareerProof-AI",
-      "description": "Local career-readiness web app with resume builder, PDF export, rule-based job matcher, skill gap tracker, roadmaps and interview practice.",
+      "description": "Local career-readiness web app with resume builder, PDF export, rule-based job matcher, skill gap tracker and interview practice.",
       "stars": 0,
       "forks": 0,
       "language": "TypeScript",
@@ -1545,22 +1544,6 @@
       ]
     },
     {
-      "name": "Plant-Disease-Detection-Capstone",
-      "description": "CNN plant leaf analysis capstone (38 PlantVillage classes) with quality checks and accept/withhold reliability logic.",
-      "stars": 0,
-      "forks": 0,
-      "language": "Python",
-      "color": "#3572A5",
-      "tag": "AI / CAPSTONE",
-      "status": "SCOPE FINALIZATION",
-      "tech": [
-        "TensorFlow",
-        "Flask",
-        "CNN",
-        "OpenCV"
-      ]
-    },
-    {
       "name": "log-analyzer",
       "description": "Flask-based security log analyzer with file upload, high-risk event detection, report generation and SQLite analysis history.",
       "stars": 0,
@@ -1568,7 +1551,7 @@
       "language": "Python",
       "color": "#3572A5",
       "tag": "SECURITY TOOL",
-      "status": "IMPLEMENTED",
+      "status": "PUBLIC",
       "tech": [
         "Python",
         "Flask",
@@ -1593,34 +1576,18 @@
       ]
     },
     {
-      "name": "ai-ml-foundation-web",
-      "description": "Structured weekly AI/ML coursework covering dataset cleaning, linear regression modeling, and SMS spam text classification.",
+      "name": "EverWed",
+      "description": "Odoo-based Wedding Planning Management System streamlining client enquiries, vendors, scheduling, guests and financial reporting.",
       "stars": 0,
       "forks": 0,
-      "language": "Python",
-      "color": "#3572A5",
-      "tag": "ML LABS",
-      "status": "COURSEWORK",
+      "language": "TypeScript",
+      "color": "#3178c6",
+      "tag": "COLLAB / FORK",
+      "status": "FORK",
       "tech": [
-        "Python",
-        "Pandas",
-        "Scikit-learn"
-      ]
-    },
-    {
-      "name": "forage-midas",
-      "description": "JPMorgan Chase Advanced Software Engineering virtual experience repo built with Java, Spring Boot, Maven and Kafka integration.",
-      "stars": 0,
-      "forks": 0,
-      "language": "Java",
-      "color": "#b07219",
-      "tag": "VIRTUAL EXP",
-      "status": "FORAGE",
-      "tech": [
-        "Java",
-        "Spring",
-        "Kafka",
-        "Maven"
+        "TypeScript",
+        "Odoo",
+        "Web App"
       ]
     }
   ]

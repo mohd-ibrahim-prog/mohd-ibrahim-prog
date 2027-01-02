@@ -324,63 +324,74 @@ def build_hero(t, theme_name, profile, data):
     h = 640
     cur_streak, _ = compute_streaks(data.get("days") or [])
     embed_file = "ibrahim-hologram-embed.jpg" if theme_name == "dark" else "ibrahim-hologram-light-embed.jpg"
+    bg_file = "hero-bg-dark.jpg" if theme_name == "dark" else "hero-bg-light.jpg"
     uri = image_data_uri(embed_file)
+    bg_uri = image_data_uri(bg_file)
 
     desc = (
-        f"Animated cybersecurity hero banner for {profile['name']}: holographic portrait inside rotating radar HUD rings, "
-        f"terminal profile info, live GitHub stats ({data['contributions']} contributions in the last year, {data['repos']} public repos)."
+        f"Animated cybersecurity hero banner for {profile['name']}: holographic portrait inside rotating radar HUD rings "
+        f"over an atmospheric blurred workstation background, with live GitHub stats "
+        f"({data['contributions']} contributions in the last year, {data['repos']} public repos)."
     )
     o = [svg_head(W, h, f"{profile['name']} — Cybersecurity Portfolio HUD", desc, use_xlink=True)]
     o.append(
         "<defs>"
         f'<radialGradient id="hbg" cx=".26" cy=".48" r=".95"><stop offset="0" stop-color="{t["bg1"]}"/>'
         f'<stop offset="1" stop-color="{t["bg0"]}"/></radialGradient>'
-        f'<radialGradient id="neb0"><stop offset="0" stop-color="{t["cyan"]}" stop-opacity="{0.22 if t["glow"] else 0.12}"/>'
+        f'<radialGradient id="neb0"><stop offset="0" stop-color="{t["cyan"]}" stop-opacity="{0.28 if t["glow"] else 0.14}"/>'
         f'<stop offset="1" stop-color="{t["cyan"]}" stop-opacity="0"/></radialGradient>'
-        f'<radialGradient id="neb1"><stop offset="0" stop-color="{t["violet"]}" stop-opacity="{0.24 if t["glow"] else 0.10}"/>'
+        f'<radialGradient id="neb1"><stop offset="0" stop-color="{t["violet"]}" stop-opacity="{0.34 if t["glow"] else 0.14}"/>'
         f'<stop offset="1" stop-color="{t["violet"]}" stop-opacity="0"/></radialGradient>'
+        f'<radialGradient id="neb2"><stop offset="0" stop-color="{t["blue"]}" stop-opacity="{0.22 if t["glow"] else 0.08}"/>'
+        f'<stop offset="1" stop-color="{t["blue"]}" stop-opacity="0"/></radialGradient>'
         f'<linearGradient id="accent" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="{t["cyan"]}"/>'
-        f'<stop offset=".5" stop-color="{t["blue"]}"/><stop offset="1" stop-color="{t["violet"]}"/></linearGradient>'
+        f'<stop offset=".5" stop-color="{t["violet"]}"/><stop offset="1" stop-color="{t["green"]}"/></linearGradient>'
+        f'<linearGradient id="shieldg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{t["cyan"]}"/>'
+        f'<stop offset=".55" stop-color="{t["blue"]}"/><stop offset="1" stop-color="{t["violet"]}"/></linearGradient>'
         f'<linearGradient id="beam" x1="0" y1="0" x2="0" y2="1">'
         f'<stop offset="0" stop-color="{t["cyan"]}" stop-opacity="0"/>'
-        f'<stop offset=".5" stop-color="{t["cyan"]}" stop-opacity="{0.42 if t["glow"] else 0.30}"/>'
+        f'<stop offset=".5" stop-color="{t["cyan"]}" stop-opacity="{0.44 if t["glow"] else 0.28}"/>'
         f'<stop offset="1" stop-color="{t["cyan"]}" stop-opacity="0"/></linearGradient>'
         f'<linearGradient id="sweep" x1="0" y1="0" x2="1" y2="0">'
         f'<stop offset="0" stop-color="{t["green"]}" stop-opacity="0"/>'
-        f'<stop offset="1" stop-color="{t["green"]}" stop-opacity="{0.36 if t["glow"] else 0.18}"/></linearGradient>'
+        f'<stop offset="1" stop-color="{t["green"]}" stop-opacity="{0.46 if t["glow"] else 0.22}"/></linearGradient>'
+        f'<linearGradient id="rainfade" x1="0" x2="1">'
+        f'<stop offset="0" stop-color="#fff" stop-opacity=".85"/>'
+        f'<stop offset=".42" stop-color="#fff" stop-opacity=".28"/>'
+        f'<stop offset=".68" stop-color="#fff" stop-opacity=".08"/>'
+        f'<stop offset="1" stop-color="#fff" stop-opacity=".42"/></linearGradient>'
+        '<mask id="rainmask"><rect width="1200" height="640" fill="url(#rainfade)"/></mask>'
         f'<pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse">'
-        f'<path d="M28 0H0V28" fill="none" stroke="{t["hair"]}" stroke-width=".6"/></pattern>'
-        '<clipPath id="portal"><circle cx="290" cy="316" r="168"/></clipPath>'
+        f'<path d="M28 0H0V28" fill="none" stroke="{t["hair"]}" stroke-width=".55"/></pattern>'
+        '<clipPath id="portal"><circle cx="284" cy="306" r="160"/></clipPath>'
         '<clipPath id="frame"><rect x="14" y="14" width="1172" height="612" rx="18"/></clipPath>'
-        '<clipPath id="tick"><rect x="150" y="572" width="1020" height="36"/></clipPath>'
-        '<filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="16"/></filter>'
+        '<clipPath id="tick"><rect x="156" y="572" width="1014" height="36"/></clipPath>'
+        '<filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="20"/></filter>'
         '<filter id="glow" x="-30%" y="-30%" width="160%" height="160%">'
         '<feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>'
         "</defs>"
     )
     o.append(
         "<style>"
-        f".up{{opacity:1;animation:in .5s ease-out both}}"
+        ".up{opacity:1;animation:in .5s ease-out both}"
         ".in{opacity:1;animation:in .5s ease-out both}"
-        ".spin{transform-origin:290px 316px;animation:spin 32s linear infinite}"
-        ".spinr{transform-origin:290px 316px;animation:spin 22s linear infinite reverse}"
-        ".radar{transform-origin:290px 316px;animation:spin 6s linear infinite}"
+        ".spin{transform-origin:284px 306px;animation:spin 38s linear infinite}"
+        ".spinr{transform-origin:284px 306px;animation:spin 24s linear infinite reverse}"
+        ".radar{transform-origin:284px 306px;animation:spin 5.5s linear infinite}"
         ".scanb{animation:scanb 3.4s ease-in-out infinite}"
         ".rain{animation:rain linear infinite}"
         ".tick{animation:tick 32s linear infinite}"
         ".cur{animation:blink 1s steps(1,end) infinite}"
         ".pulse{animation:pulse 2.2s ease-in-out infinite}"
         ".ping{transform-box:fill-box;transform-origin:center;animation:ping 2.2s ease-out infinite}"
-        f".grow{{transform-box:fill-box;transform-origin:left center;animation:grow .9s {EASE} both}}"
-        "@keyframes in{from{opacity:.72}to{opacity:1}}"
+        "@keyframes in{from{opacity:.82}to{opacity:1}}"
         "@keyframes spin{to{transform:rotate(360deg)}}"
-        "@keyframes scanb{0%,100%{transform:translateY(-158px)}50%{transform:translateY(158px)}}"
+        "@keyframes scanb{0%,100%{transform:translateY(-150px)}50%{transform:translateY(150px)}}"
         "@keyframes rain{from{transform:translateY(-180px)}to{transform:translateY(760px)}}"
         "@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}"
         "@keyframes blink{50%{opacity:0}}"
         "@keyframes pulse{0%,100%{opacity:.4}50%{opacity:1}}"
         "@keyframes ping{0%{transform:scale(1);opacity:.9}80%,100%{transform:scale(2.8);opacity:0}}"
-        "@keyframes grow{from{transform:scaleX(.08)}to{transform:scaleX(1)}}"
         "@media (prefers-reduced-motion:reduce){*{animation:none!important}}"
         "</style>"
     )
@@ -388,73 +399,78 @@ def build_hero(t, theme_name, profile, data):
     # Outer clipped glass canvas
     o.append('<g clip-path="url(#frame)">')
     o.append(f'<rect x="14" y="14" width="1172" height="612" rx="18" fill="url(#hbg)"/>')
-    o.append(f'<circle cx="290" cy="316" r="280" fill="url(#neb0)"/>')
-    o.append(f'<circle cx="960" cy="180" r="260" fill="url(#neb1)"/>')
-    o.append(f'<rect x="14" y="14" width="1172" height="612" fill="url(#grid)" opacity="{0.52 if t["glow"] else 0.58}"/>')
+    # Atmospheric softly blurred real workstation background (depth of field, NO duplicate face)
+    if bg_uri:
+        o.append(
+            f'<image x="14" y="14" width="1172" height="612" href="{bg_uri}" xlink:href="{bg_uri}" '
+            f'preserveAspectRatio="xMidYMid slice" opacity="{0.68 if t["glow"] else 0.55}"/>'
+        )
+    # Controlled ambient nebula lighting & subtle vignette
+    o.append(f'<circle cx="284" cy="306" r="300" fill="url(#neb0)"/>')
+    o.append(f'<circle cx="965" cy="145" r="320" fill="url(#neb1)"/>')
+    o.append(f'<circle cx="760" cy="495" r="240" fill="url(#neb2)"/>')
+    o.append(f'<rect x="14" y="14" width="1172" height="612" fill="url(#grid)" opacity="{0.36 if t["glow"] else 0.45}"/>')
 
-    # Subtle animated hex/packet rain in background
+    # Subtle falling matrix / hex / packet rain (masked behind text for crisp readability)
+    o.append('<g mask="url(#rainmask)">')
     rain_cols = [
-        (560, "0x4F", 9.5, -1.0), (628, "TCP", 11.2, -4.0), (702, "SYN", 8.8, -2.5),
-        (788, "22", 12.0, -6.2), (866, "ACK", 9.8, -3.4), (948, "443", 10.6, -5.0),
-        (1024, "DNS", 8.6, -0.8), (1108, "LOG", 11.4, -7.1), (1152, "0xA1", 9.2, -2.1),
+        (58, "0x4F", 10.5, -1.0), (112, "TCP", 12.2, -5.0), (492, "SYN", 9.8, -2.5),
+        (548, "443", 11.4, -6.1), (918, "ACK", 10.2, -3.4), (1046, "DNS", 9.2, -0.8),
+        (1112, "LOG", 11.8, -7.2), (1158, "0xA1", 9.6, -2.1),
     ]
     for rx, tok, dur, delay in rain_cols:
         o.append(
-            f'<g class="rain" style="animation-duration:{dur}s;animation-delay:{delay}s" opacity="{0.14 if t["glow"] else 0.10}">'
+            f'<g class="rain" style="animation-duration:{dur}s;animation-delay:{delay}s" opacity="{0.26 if t["glow"] else 0.14}">'
             + T(rx, 0, tok, 10, t["cyan"], MONO, 600)
-            + T(rx, 38, "1010", 9, t["blue"], MONO, 400)
-            + T(rx, 76, "FF", 9, t["violet"], MONO, 400)
-            + T(rx, 114, "0110", 9, t["cyan"], MONO, 400)
+            + T(rx, 34, "1010", 9, t["green"], MONO, 400)
+            + T(rx, 68, "FF", 9, t["violet"], MONO, 400)
+            + T(rx, 102, "0110", 9, t["cyan"], MONO, 400)
             + "</g>"
         )
+    o.append("</g>")
 
-    # Top HUD bar
+    # Top glass window bar
+    o.append(f'<rect x="14" y="14" width="1172" height="44" fill="{t["bg0"]}" fill-opacity="{0.42 if t["glow"] else 0.55}"/>')
     o.append(f'<line x1="14" y1="58" x2="1186" y2="58" stroke="{t["frame"]}"/>')
     for k, c in enumerate(["#ff5f57", "#febc2e", "#28c840"]):
         o.append(f'<circle cx="{42 + k * 18}" cy="36" r="5" fill="{c}"/>')
-    o.append(T(106, 40, f"{profile['prompt']}:~# ./identity --hud", 12.5, t["green"], MONO, 600))
-    # Live status pill
-    o.append(f'<rect x="946" y="21" width="214" height="30" rx="15" fill="{t["tile"]}" stroke="{t["frame"]}"/>')
-    o.append(f'<circle cx="966" cy="36" r="4" fill="{t["green"]}" class="ping"/>')
-    o.append(f'<circle cx="966" cy="36" r="4" fill="{t["green"]}"/>')
-    o.append(T(1061, 40, profile["status"], 10.5, t["green"], MONO, 700, 'text-anchor="middle" letter-spacing="1.2"'))
+    o.append(T(106, 40, f"{profile['prompt']}:~# ./profile --hologram", 12, t["green"], MONO, 600))
+    # Subtle top-right live status indicator (matching ALMADADALI elegance)
+    o.append(f'<circle cx="964" cy="36" r="4" fill="{t["green"]}" class="ping"/>')
+    o.append(f'<circle cx="964" cy="36" r="4" fill="{t["green"]}"/>')
+    o.append(T(978, 40, profile["status"], 10.5, t["sub"], MONO, 700, 'letter-spacing="1.5"'))
 
-    # ---------------- Left: Holographic Portal ----------------
-    px, py, pr = 290, 316, 168
-    o.append(f'<circle cx="{px}" cy="{py}" r="{pr + 26}" fill="{t["cyan"]}" opacity="{0.14 if t["glow"] else 0.06}" filter="url(#soft)"/>')
+    # ---------------- Left: Atmospheric Holographic Portal (ONLY photo in README!) ----------------
+    px, py, pr = 284, 306, 160
+    o.append(f'<circle cx="{px}" cy="{py}" r="{pr + 36}" fill="{t["cyan"]}" opacity="{0.18 if t["glow"] else 0.08}" filter="url(#soft)"/>')
 
-    # Outer precision degree ticks (slow rotate)
-    ticks = []
-    for deg in range(0, 360, 10):
-        rad = math.radians(deg)
-        major = deg % 30 == 0
-        r0 = pr + 38
-        r1 = r0 + (10 if major else 5)
-        x0, y0 = px + math.cos(rad) * r0, py + math.sin(rad) * r0
-        x1, y1 = px + math.cos(rad) * r1, py + math.sin(rad) * r1
-        ticks.append(
-            f'<line x1="{x0:.1f}" y1="{y0:.1f}" x2="{x1:.1f}" y2="{y1:.1f}" '
-            f'stroke="{t["cyan"] if major else t["blue"]}" stroke-opacity="{0.65 if major else 0.30}" stroke-width="{2 if major else 1}"/>'
-        )
-    o.append(f'<g class="spin">{"".join(ticks)}</g>')
-
-    # Counter-rotating segmented arcs
+    # Clean outer halo rings (sleek Cyber Mind Space aesthetic — not noisy!)
+    o.append(f'<circle cx="{px}" cy="{py}" r="{pr + 34}" fill="none" stroke="{t["hair"]}" stroke-width="1" stroke-opacity="0.7"/>')
     o.append(
-        f'<g class="spinr" opacity="0.88">'
-        f'<circle cx="{px}" cy="{py}" r="{pr + 24}" fill="none" stroke="{t["violet"]}" stroke-width="2" stroke-dasharray="48 36 88 40 34 32"/>'
-        f'<circle cx="{px}" cy="{py}" r="{pr + 14}" fill="none" stroke="{t["cyan"]}" stroke-width="2.5" stroke-dasharray="92 48 64 56 120 44"/>'
+        f'<g class="spin">'
+        f'<circle cx="{px}" cy="{py}" r="{pr + 34}" fill="none" stroke="{t["cyan"]}" stroke-width="2" stroke-dasharray="90 220 65 240"/>'
+        f'<circle cx="{px + pr + 34}" cy="{py}" r="4" fill="{t["red"]}"/>'
+        f'<circle cx="{px - pr - 34}" cy="{py}" r="3.5" fill="{t["green"]}"/>'
         "</g>"
     )
+    o.append(
+        f'<g class="spinr" opacity="0.9">'
+        f'<circle cx="{px}" cy="{py}" r="{pr + 20}" fill="none" stroke="{t["violet"]}" stroke-width="2" stroke-dasharray="140 160 110 210"/>'
+        f'<circle cx="{px}" cy="{py - pr - 20}" r="3.5" fill="{t["cyan"]}"/>'
+        "</g>"
+    )
+    o.append(f'<circle cx="{px}" cy="{py}" r="{pr + 9}" fill="none" stroke="{t["cyan"]}" stroke-opacity="0.35" stroke-width="1" stroke-dasharray="4 8"/>')
 
-    # Radar sweep wedge
+    # Sweeping green→cyan radar wedge (inspired directly by ALMADADALI!)
     o.append(
         f'<g class="radar">'
-        f'<path d="M{px} {py} L{px} {py - pr - 6} A{pr + 6} {pr + 6} 0 0 1 {px + (pr + 6) * 0.7:.1f} {py - (pr + 6) * 0.71:.1f} Z" fill="url(#sweep)" opacity=".55"/>'
+        f'<path d="M{px} {py} L{px} {py - pr - 2} A{pr + 2} {pr + 2} 0 0 1 {px + (pr + 2) * 0.78:.1f} {py - (pr + 2) * 0.62:.1f} Z" fill="url(#sweep)" opacity=".62"/>'
+        f'<line x1="{px}" y1="{py}" x2="{px + (pr + 2) * 0.78:.1f}" y2="{py - (pr + 2) * 0.62:.1f}" stroke="{t["green"]}" stroke-width="1.4" stroke-opacity=".75"/>'
         "</g>"
     )
 
-    # Clipped holographic portrait + laser scan beam
-    o.append(f'<g clip-path="url(#portal)">')
+    # Clipped holographic portrait + subtle laser scan beam
+    o.append('<g clip-path="url(#portal)">')
     o.append(f'<circle cx="{px}" cy="{py}" r="{pr}" fill="#030816"/>')
     if uri:
         o.append(
@@ -464,100 +480,97 @@ def build_hero(t, theme_name, profile, data):
     # Moving horizontal cyan scan beam
     o.append(
         f'<g class="scanb">'
-        f'<rect x="{px - pr}" y="{py - 32}" width="{pr * 2}" height="64" fill="url(#beam)"/>'
-        f'<line x1="{px - pr}" y1="{py}" x2="{px + pr}" y2="{py}" stroke="#a5f3fc" stroke-width="2.2" filter="url(#glow)"/>'
+        f'<rect x="{px - pr}" y="{py - 30}" width="{pr * 2}" height="60" fill="url(#beam)"/>'
+        f'<line x1="{px - pr}" y1="{py}" x2="{px + pr}" y2="{py}" stroke="#a5f3fc" stroke-width="2" filter="url(#glow)"/>'
         "</g>"
     )
-    # Subtle visual HUD brackets inside portal (aesthetic animation, not biometric claim)
+    # Minimal subtle visual HUD brackets
     o.append(
-        f'<g stroke="{t["cyan"]}" stroke-width="2" fill="none" class="pulse">'
-        f'<path d="M{px - 68} {py - 108}h18M{px - 68} {py - 108}v18"/>'
-        f'<path d="M{px + 68} {py - 108}h-18M{px + 68} {py - 108}v18"/>'
-        f'<path d="M{px - 68} {py + 18}h18M{px - 68} {py + 18}v-18"/>'
-        f'<path d="M{px + 68} {py + 18}h-18M{px + 68} {py + 18}v-18"/>'
+        f'<g stroke="{t["cyan"]}" stroke-width="1.8" fill="none" class="pulse">'
+        f'<path d="M{px - 62} {py - 102}h16M{px - 62} {py - 102}v16"/>'
+        f'<path d="M{px + 62} {py - 102}h-16M{px + 62} {py - 102}v16"/>'
+        f'<path d="M{px - 62} {py + 16}h16M{px - 62} {py + 16}v-16"/>'
+        f'<path d="M{px + 62} {py + 16}h-16M{px + 62} {py + 16}v-16"/>'
         "</g>"
     )
-    o.append("</g>")  # end portal clip
-
-    o.append(f'<circle cx="{px}" cy="{py}" r="{pr}" fill="none" stroke="{t["cyan"]}" stroke-width="2.4" stroke-opacity=".9"/>')
-    # Portal telemetry label underneath
-    o.append(f'<rect x="168" y="514" width="244" height="28" rx="14" fill="{t["tile"]}" stroke="{t["hair"]}"/>')
-    o.append(f'<circle cx="188" cy="528" r="3.5" fill="{t["cyan"]}" class="pulse"/>')
-    o.append(T(297, 532, "HOLOGRAM HUD // VISUAL", 10.5, t["cyan"], MONO, 700, 'text-anchor="middle" letter-spacing="1.2"'))
-
-    # Vertical subtle divider
-    o.append(f'<line x1="518" y1="88" x2="518" y2="544" stroke="{t["hair"]}" stroke-dasharray="4 6"/>')
-
-    # ---------------- Right: Identity & Telemetry ----------------
-    rx = 556
-    o.append(f'<g class="in" style="animation-delay:.1s">')
-    o.append(f'<rect x="{rx}" y="94" width="238" height="26" rx="13" fill="{t["tile"]}" stroke="{t["hair"]}"/>')
-    o.append(f'<circle cx="{rx + 16}" cy="107" r="3.5" fill="{t["cyan"]}"/>')
-    o.append(T(rx + 28, 111, "GITHUB // MOHD-IBRAHIM-PROG", 10, t["sub"], MONO, 700, 'letter-spacing="1.2"'))
     o.append("</g>")
 
-    o.append(f'<g class="up" style="animation-delay:.2s">')
-    o.append(T(rx, 190, "MOHD", 64, t["ink"], SANS, 900, 'letter-spacing="2"'))
-    o.append(T(rx, 254, "IBRAHIM", 64, t["cyan"], SANS, 900, 'letter-spacing="2"'))
-    o.append("</g>")
+    o.append(f'<circle cx="{px}" cy="{py}" r="{pr}" fill="none" stroke="{t["cyan"]}" stroke-width="2" stroke-opacity=".88"/>')
 
-    o.append(f'<rect class="grow" style="animation-delay:.45s" x="{rx}" y="272" width="320" height="4" rx="2" fill="url(#accent)"/>')
-    o.append(f'<g class="up" style="animation-delay:.5s">')
-    o.append(T(rx, 304, profile["role"], 12.5, t["sub"], MONO, 700, 'letter-spacing="1.5"'))
-    o.append("</g>")
+    # Compact sleek portal label pill
+    o.append(f'<rect x="176" y="498" width="216" height="28" rx="14" fill="{t["panel"]}" fill-opacity="0.86" stroke="{t["frame"]}"/>')
+    o.append(f'<circle cx="196" cy="512" r="3.5" fill="{t["green"]}" class="pulse"/>')
+    o.append(T(290, 516, "HUD // VISUAL SCAN", 10, t["cyan"], MONO, 700, 'text-anchor="middle" letter-spacing="1.4"'))
 
-    # Terminal block
-    o.append(f'<rect x="{rx}" y="328" width="590" height="106" rx="12" fill="{t["panel"]}" stroke="{t["frame"]}"/>')
-    o.append(f'<g class="in" style="animation-delay:.65s">')
-    o.append(T(rx + 20, 358, "$ whoami", 13, t["green"], MONO, 700))
-    o.append(T(rx + 104, 358, "→  B.Tech IT Undergraduate @ IARE", 13, t["ink"], MONO, 500))
-    o.append("</g>")
-    o.append(f'<g class="in" style="animation-delay:.85s">')
-    o.append(T(rx + 20, 386, "$ focus ", 13, t["green"], MONO, 700))
-    o.append(T(rx + 104, 386, "→  SOC Ops · Networking · Threat Detection", 13, t["ink"], MONO, 500))
-    o.append("</g>")
-    o.append(f'<g class="in" style="animation-delay:1.05s">')
-    o.append(T(rx + 20, 414, "$ motto ", 13, t["green"], MONO, 700))
-    o.append(T(rx + 104, 414, "→  Learn. Build. Secure.", 13, t["cyan"], MONO, 600))
-    o.append(f'<rect x="{rx + 308}" y="401" width="8" height="15" rx="1" fill="{t["cyan"]}" class="cur"/>')
-    o.append("</g>")
+    # ---------------- Right: Bold Cyber Mind Space Typography & Live Tiles ----------------
+    rx = 532
+    # Custom MI brand mark + portfolio eyebrow
+    o.append(cyber_emblem(t, rx + 22, 106, 0.42))
+    o.append(T(rx + 52, 111, "CYBERSECURITY  ·  PORTFOLIO", 11.5, t["sub"], MONO, 700, 'letter-spacing="2.8"'))
 
-    # 4 Live Hero Telemetry Tiles (updated automatically by panels.py)
+    # Huge punchy display name
+    o.append(T(rx, 178, "MOHD IBRAHIM", 56, t["ink"], SANS, 900, 'letter-spacing="1.5"'))
+    o.append(f'<rect x="{rx}" y="194" width="180" height="3.5" rx="1.75" fill="url(#accent)"/>')
+
+    # Role subtitle
+    o.append(T(rx, 224, "CYBERSECURITY  |  SOC OPERATIONS  |  INFORMATION TECHNOLOGY", 11.5, t["cyan"], MONO, 700, 'letter-spacing="1.3"'))
+
+    # Iconic 3-line neon tri-color motto (ALMADADALI visual rhythm, Mohd Ibrahim's OWN motto!)
+    o.append(
+        f'<text x="{rx}" y="274" font-family="{SANS}" font-size="34" font-weight="900" fill="{t["ink"]}">'
+        f'<tspan fill="{t["cyan"]}">Learn.</tspan></text>'
+    )
+    o.append(
+        f'<text x="{rx}" y="316" font-family="{SANS}" font-size="34" font-weight="900" fill="{t["ink"]}">'
+        f'<tspan fill="{t["violet"]}">Build.</tspan></text>'
+    )
+    o.append(
+        f'<text x="{rx}" y="358" font-family="{SANS}" font-size="34" font-weight="900" fill="{t["ink"]}">'
+        f'<tspan fill="{t["green"]}">Secure.</tspan></text>'
+    )
+    o.append(f'<rect x="{rx + 146}" y="330" width="12" height="30" rx="2" fill="{t["cyan"]}" class="cur"/>')
+
+    # Compact verified academic & focus line
+    o.append(T(rx, 396, "B.Tech IT Undergraduate @ IARE", 13.5, t["ink"], SANS, 700))
+    o.append(T(rx, 418, "Focus: SOC Operations · Network Security · Threat Detection", 12.5, t["sub"], MONO, 500))
+
+    # 4 sleek translucent glassmorphic live stat tiles (real synced GitHub data)
     hero_tiles = [
         ("s-repos", str(data.get("repos", 0)), "PUBLIC REPOS", "cyan"),
         ("s-contribs", compact(data.get("contributions", 0)), "CONTRIBS · 1Y", "green"),
-        ("s-streak", f"{cur_streak}d", "CUR STREAK", "blue"),
-        ("s-followers", compact(data.get("followers", 0)), "FOLLOWERS", "violet"),
+        ("s-streak", f"{cur_streak}d", "CUR STREAK", "violet"),
+        ("s-followers", compact(data.get("followers", 0)), "FOLLOWERS", "blue"),
     ]
-    tw, th, gap = 138, 86, 12
-    ty = 456
+    tw, th, gap = 144, 82, 12
+    ty = 446
     for k, (tid, val, lab, col) in enumerate(hero_tiles):
         tx = rx + k * (tw + gap)
         c = t[col]
         o.append(
-            f'<g class="up" style="animation-delay:{1.1 + k * 0.08:.2f}s">'
-            f'<rect x="{tx}" y="{ty}" width="{tw}" height="{th}" rx="11" fill="{t["tile"]}" stroke="{t["hair"]}"/>'
+            f'<rect x="{tx}" y="{ty}" width="{tw}" height="{th}" rx="12" fill="{t["panel"]}" fill-opacity="{0.76 if t["glow"] else 0.90}" stroke="{t["frame"]}"/>'
             f'<rect x="{tx}" y="{ty}" width="{tw}" height="3" rx="1.5" fill="{c}"/>'
-            + T(tx + 16, ty + 48, val, 30, t["ink"], SANS, 900, f'id="{tid}" letter-spacing="-.5"')
-            + T(tx + 16, ty + 70, lab, 9.5, t["sub"], MONO, 700, 'letter-spacing="1.2"')
-            + "</g>"
+            f'<circle cx="{tx + tw - 16}" cy="{ty + 18}" r="3" fill="{c}" class="pulse"/>'
+            + T(tx + 16, ty + 45, val, 29, t["ink"], SANS, 900, f'id="{tid}" letter-spacing="-.5"')
+            + T(tx + 16, ty + 67, lab, 9.5, t["sub"], MONO, 700, 'letter-spacing="1.2"')
         )
 
-    # Bottom scrolling packet ticker bar
-    o.append(f'<line x1="14" y1="568" x2="1186" y2="568" stroke="{t["frame"]}"/>')
-    o.append(f'<rect x="34" y="579" width="96" height="24" rx="12" fill="{t["tile"]}" stroke="{t["hair"]}"/>')
-    o.append(T(82, 595, "STACK", 10, t["cyan"], MONO, 700, 'text-anchor="middle" letter-spacing="1.8"'))
+    # Bottom glowing ticker bar
+    o.append(f'<rect x="14" y="566" width="1172" height="60" fill="{t["bg0"]}" fill-opacity="{0.52 if t["glow"] else 0.65}"/>')
+    o.append(f'<line x1="14" y1="566" x2="1186" y2="566" stroke="{t["frame"]}"/>')
+    o.append(f'<rect x="34" y="581" width="106" height="26" rx="13" fill="{t["tile"]}" stroke="{t["frame"]}"/>')
+    o.append(f'<circle cx="51" cy="594" r="3.5" fill="{t["green"]}" class="pulse"/>')
+    o.append(T(94, 598, "LIVE LAB", 9.5, t["green"], MONO, 700, 'text-anchor="middle" letter-spacing="1.3"'))
     ticker_str = profile["ticker"] + profile["ticker"]
     o.append(
         f'<g clip-path="url(#tick)"><g class="tick">'
-        + T(166, 595, ticker_str, 11.5, t["faint"], MONO, 600, 'letter-spacing="1.6"')
+        + T(162, 598, ticker_str, 11.5, t["faint"], MONO, 600, 'letter-spacing="1.6"')
         + "</g></g>"
     )
     o.append("</g>")  # end frame clip
 
-    # Outer crisp border
+    # Outer crisp gradient border
     o.append(f'<rect x="14.5" y="14.5" width="1171" height="611" rx="18" fill="none" stroke="{t["frame"]}" stroke-width="1.2"/>')
-    o.append(f'<rect x="14.5" y="14.5" width="1171" height="611" rx="18" fill="none" stroke="url(#accent)" stroke-opacity="{0.48 if t["glow"] else 0.34}" stroke-width="1.2"/>')
+    o.append(f'<rect x="14.5" y="14.5" width="1171" height="611" rx="18" fill="none" stroke="url(#accent)" stroke-opacity="{0.52 if t["glow"] else 0.36}" stroke-width="1.2"/>')
     o.append("</svg>")
     return "".join(o)
 
@@ -908,6 +921,146 @@ def panel_repo_card(t, r, k):
     return "".join(o)
 
 
+def panel_snake(t, profile, data):
+    """Custom animated GitHub contribution snake panel (100% real data, GitHub SVG-safe CSS animation)."""
+    h = 312
+    days = data.get("days") or []
+    cur, best = compute_streaks(days) if days else (0, 0)
+    active_days = data.get("active_days") or sum(1 for _, c in days if c > 0)
+    total_c = data.get("contributions", sum(c for _, c in days))
+
+    cols, rows = 53, 7
+    cell, gap = 16, 5
+    step = cell + gap
+    grid_w = cols * step - gap
+    gx = (W - grid_w) // 2
+    gy = 76
+
+    desc = (
+        f"Animated neon contribution snake gliding across {profile['name']}'s real 12-month GitHub "
+        f"contribution graph ({total_c} contributions, {active_days} active days, {cur}-day current streak)."
+    )
+    o = [svg_head(W, h, "Animated Contribution Snake", desc)]
+    o.append(
+        "<defs>"
+        f'<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{t["bg1"]}"/>'
+        f'<stop offset="1" stop-color="{t["bg0"]}"/></linearGradient>'
+        f'<linearGradient id="accent" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="{t["cyan"]}"/>'
+        f'<stop offset=".5" stop-color="{t["violet"]}"/><stop offset="1" stop-color="{t["green"]}"/></linearGradient>'
+        f'<linearGradient id="snakeg" x1="0" y1="0" x2="1" y2="0">'
+        f'<stop offset="0" stop-color="{t["cyan"]}"/>'
+        f'<stop offset=".5" stop-color="{t["green"]}"/>'
+        f'<stop offset="1" stop-color="{t["violet"]}"/></linearGradient>'
+        f'<pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">'
+        f'<path d="M24 0H0V24" fill="none" stroke="{t["hair"]}" stroke-width=".6"/></pattern>'
+        '<filter id="sglow" x="-20%" y="-20%" width="140%" height="140%">'
+        '<feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>'
+        "</defs>"
+    )
+
+    # Serpentine path weaving smoothly across all 7 rows of the 53-col grid
+    pts = []
+    total_len = 0.0
+    for r in range(rows):
+        yc = gy + r * step + cell / 2.0
+        x_start = gx + cell / 2.0
+        x_end = gx + (cols - 1) * step + cell / 2.0
+        if r % 2 == 0:
+            p0, p1 = (x_start, yc), (x_end, yc)
+        else:
+            p0, p1 = (x_end, yc), (x_start, yc)
+        if not pts:
+            pts.append(f"M {p0[0]:.1f} {p0[1]:.1f}")
+        else:
+            total_len += step
+            pts.append(f"L {p0[0]:.1f} {p0[1]:.1f}")
+        total_len += abs(p1[0] - p0[0])
+        pts.append(f"L {p1[0]:.1f} {p1[1]:.1f}")
+    snake_d = " ".join(pts)
+    snake_len = int(round(total_len))
+    body_len = 135
+    head_len = 18
+
+    o.append(
+        "<style>"
+        f".snk-glow{{stroke-dasharray:{body_len} {snake_len};animation:snk-move 16s linear infinite}}"
+        f".snk-body{{stroke-dasharray:{body_len} {snake_len};animation:snk-move 16s linear infinite}}"
+        f".snk-head{{stroke-dasharray:{head_len} {snake_len + body_len - head_len};animation:snk-head 16s linear infinite}}"
+        f"@keyframes snk-move{{from{{stroke-dashoffset:{body_len}}}to{{stroke-dashoffset:{-snake_len}}}}}"
+        f"@keyframes snk-head{{from{{stroke-dashoffset:{head_len}}}to{{stroke-dashoffset:{-(snake_len + body_len - head_len)}}}}}"
+        "@media (prefers-reduced-motion:reduce){*{animation:none!important}}"
+        "</style>"
+    )
+
+    o.append(window_frame(t, W, h, f"{profile['prompt']}:~$ ./contrib-snake --animate", f"{total_c} CONTRIBS · {cur}d STREAK"))
+
+    # Render real 53x7 contribution cells
+    if days:
+        mx = max(c for _, c in days) or 1
+        first = date.fromisoformat(days[0][0])
+        off = (first.weekday() + 1) % 7
+        # Draw empty grid base first so missing edge cells still look sharp
+        cell_lvls = {}
+        for i, (ds, cnt) in enumerate(days):
+            idx = i + off
+            c_i, r_i = idx // 7, idx % 7
+            if c_i < cols:
+                lvl = 0 if cnt == 0 else min(4, 1 + int(3 * cnt / mx + 0.45) if cnt < mx else 4)
+                cell_lvls[(c_i, r_i)] = lvl
+        for c_i in range(cols):
+            for r_i in range(rows):
+                lvl = cell_lvls.get((c_i, r_i), 0)
+                x = gx + c_i * step
+                y = gy + r_i * step
+                o.append(f'<rect x="{x}" y="{y}" width="{cell}" height="{cell}" rx="3.5" fill="{t["heat"][lvl]}"/>')
+    else:
+        for c_i in range(cols):
+            for r_i in range(rows):
+                o.append(f'<rect x="{gx + c_i * step}" y="{gy + r_i * step}" width="{cell}" height="{cell}" rx="3.5" fill="{t["heat"][0]}"/>')
+
+    # Animated neon glowing snake gliding over the contribution calendar
+    o.append(
+        f'<path d="{snake_d}" fill="none" stroke="url(#snakeg)" stroke-width="14" stroke-linecap="round" '
+        f'stroke-linejoin="round" opacity="{0.42 if t["glow"] else 0.25}" filter="url(#sglow)" class="snk-glow"/>'
+    )
+    o.append(
+        f'<path d="{snake_d}" fill="none" stroke="url(#snakeg)" stroke-width="9" stroke-linecap="round" '
+        f'stroke-linejoin="round" class="snk-body"/>'
+    )
+    o.append(
+        f'<path d="{snake_d}" fill="none" stroke="{t["green"] if t["glow"] else t["blue"]}" stroke-width="11" '
+        f'stroke-linecap="round" stroke-linejoin="round" filter="url(#sglow)" class="snk-head"/>'
+    )
+
+    # Integrated streak & contribution footer strip
+    fy = gy + rows * step + 28
+    o.append(f'<line x1="{gx}" y1="{fy - 16}" x2="{gx + grid_w}" y2="{fy - 16}" stroke="{t["hair"]}"/>')
+    chips = [
+        ("CONTRIBS · 1Y", compact(total_c), t["cyan"]),
+        ("ACTIVE DAYS", str(active_days), t["green"]),
+        ("CURRENT STREAK", f"{cur}d", t["violet"]),
+        ("LONGEST STREAK", f"{best}d", t["blue"]),
+    ]
+    cx = gx
+    for lab, val, col in chips:
+        o.append(
+            f'<circle cx="{cx + 5}" cy="{fy + 8}" r="4" fill="{col}"/>'
+            + T(cx + 16, fy + 12, f"{lab}:", 10.5, t["sub"], MONO, 700, 'letter-spacing="1"')
+            + T(cx + 16 + len(lab) * 7.2 + 16, fy + 12, val, 12, t["ink"], MONO, 700)
+        )
+        cx += 215
+
+    # Compact legend on right
+    lgx = gx + grid_w - 132
+    o.append(T(lgx - 36, fy + 12, "Less", 9.5, t["faint"], MONO, 500))
+    for i, hc in enumerate(t["heat"]):
+        o.append(f'<rect x="{lgx + i * 16}" y="{fy + 2}" width="12" height="12" rx="2.5" fill="{hc}"/>')
+    o.append(T(lgx + 84, fy + 12, "More", 9.5, t["faint"], MONO, 500))
+
+    o.append("</svg>")
+    return "".join(o)
+
+
 def panel_footer(t, profile):
     h = 216
     o = [
@@ -1001,6 +1154,7 @@ def main():
             "arsenal": panel_arsenal(t, name, profile, icons),
             "certs": panel_certs(t, profile),
             "stats": panel_stats(t, profile, data),
+            "snake": panel_snake(t, profile, data),
             "footer": panel_footer(t, profile),
         }
         for k, repo in enumerate((data.get("pinned") or [])[:6]):
