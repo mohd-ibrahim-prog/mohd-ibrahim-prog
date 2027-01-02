@@ -1,0 +1,187 @@
+{
+  "name": "Mohd Ibrahim",
+  "handle": "mohd-ibrahim-prog",
+  "prompt": "ibrahim@sec-lab",
+  "role": "CYBERSECURITY  ·  SOC OPERATIONS  ·  INFORMATION TECHNOLOGY",
+  "education": "B.Tech Information Technology · Institute of Aeronautical Engineering (IARE)",
+  "status": "OPEN TO INTERNSHIPS",
+  "about": [
+    "I'm a B.Tech Information Technology student at the Institute of Aeronautical Engineering (IARE),",
+    "focused on building a strong foundation in cybersecurity, networking, and security operations.",
+    "",
+    "My hands-on work spans Linux administration, packet & log analysis, web security fundamentals,",
+    "cloud architecture (OCI), and full-stack Python/TypeScript projects designed with practical utility.",
+    "",
+    "Career goal: secure a Cybersecurity / SOC Operations internship and grow through real-world defence."
+  ],
+  "pillars": [
+    {
+      "code": "01",
+      "title": "DEFENSE & SOC",
+      "accent": "cyan",
+      "items": [
+        "SOC operations fundamentals",
+        "Log analysis & event triage",
+        "Threat detection workflows",
+        "Incident response basics"
+      ]
+    },
+    {
+      "code": "02",
+      "title": "NETWORK & SYSTEMS",
+      "accent": "blue",
+      "items": [
+        "TCP/IP, OSI, DNS & DHCP",
+        "Routing, switching & VLANs",
+        "Linux & Windows environments",
+        "Web & cloud security basics"
+      ]
+    },
+    {
+      "code": "03",
+      "title": "BUILD & LEARN",
+      "accent": "violet",
+      "items": [
+        "Python & Bash automation",
+        "Security & AI/ML projects",
+        "Hands-on labs & simulations",
+        "Continuous documentation"
+      ]
+    }
+  ],
+  "arsenal_legend": [
+    { "key": "used", "label": "USED", "desc": "Hands-on in projects & labs" },
+    { "key": "learning", "label": "LEARNING", "desc": "Actively practicing" },
+    { "key": "explored", "label": "EXPLORED", "desc": "Foundational exposure" }
+  ],
+  "arsenal": [
+    {
+      "title": "OPERATING SYSTEMS",
+      "accent": "cyan",
+      "items": [
+        { "name": "Linux", "tier": "used" },
+        { "name": "Ubuntu", "tier": "used" },
+        { "name": "Windows", "tier": "used" },
+        { "name": "Kali Linux", "tier": "learning" }
+      ]
+    },
+    {
+      "title": "NETWORKING",
+      "accent": "blue",
+      "items": [
+        { "name": "TCP/IP", "tier": "learning" },
+        { "name": "OSI Model", "tier": "learning" },
+        { "name": "DNS", "tier": "learning" },
+        { "name": "DHCP", "tier": "learning" },
+        { "name": "HTTP/HTTPS", "tier": "used" },
+        { "name": "Subnetting", "tier": "learning" },
+        { "name": "Routing", "tier": "learning" },
+        { "name": "Switching", "tier": "learning" },
+        { "name": "VLANs", "tier": "explored" },
+        { "name": "Firewalls", "tier": "learning" }
+      ]
+    },
+    {
+      "title": "SECURITY & MONITORING",
+      "accent": "green",
+      "items": [
+        { "name": "Wireshark", "tier": "learning" },
+        { "name": "Nmap", "tier": "learning" },
+        { "name": "Burp Suite", "tier": "explored" },
+        { "name": "Splunk", "tier": "explored" },
+        { "name": "Wazuh", "tier": "explored" },
+        { "name": "Metasploit", "tier": "explored" }
+      ]
+    },
+    {
+      "title": "PROGRAMMING",
+      "accent": "violet",
+      "items": [
+        { "name": "Python", "tier": "used" },
+        { "name": "HTML", "tier": "used" },
+        { "name": "CSS", "tier": "used" },
+        { "name": "JavaScript", "tier": "used" },
+        { "name": "Java", "tier": "used" },
+        { "name": "Bash", "tier": "learning" }
+      ]
+    },
+    {
+      "title": "CLOUD PLATFORMS",
+      "accent": "amber",
+      "items": [
+        { "name": "OCI", "tier": "used" },
+        { "name": "GCP", "tier": "learning" },
+        { "name": "AWS", "tier": "explored" },
+        { "name": "Azure", "tier": "explored" }
+      ]
+    },
+    {
+      "title": "DEVELOPMENT & DATA",
+      "accent": "cyan",
+      "items": [
+        { "name": "Git", "tier": "used" },
+        { "name": "GitHub", "tier": "used" },
+        { "name": "FastAPI", "tier": "used" },
+        { "name": "MySQL", "tier": "learning" },
+        { "name": "Docker", "tier": "explored" }
+      ]
+    }
+  ],
+  "certifications": [
+    {
+      "title": "Oracle Cloud Infrastructure Architect Associate",
+      "issuer": "Oracle University",
+      "status": "CERTIFIED",
+      "accent": "cyan",
+      "note": "Listed in existing profile"
+    },
+    {
+      "title": "Google Cybersecurity Professional Certificate",
+      "issuer": "Google / Coursera",
+      "status": "IN PROGRESS",
+      "accent": "amber",
+      "note": "Ongoing coursework"
+    },
+    {
+      "title": "Deloitte Cyber Job Simulation",
+      "issuer": "Deloitte · Forage",
+      "status": "SIMULATION",
+      "accent": "blue",
+      "note": "Virtual experience program"
+    },
+    {
+      "title": "JPMorgan Chase Adv. Software Engineering",
+      "issuer": "JPMorgan Chase · Forage",
+      "status": "SIMULATION",
+      "accent": "blue",
+      "note": "Verified repo: forage-midas"
+    },
+    {
+      "title": "TryHackMe Advent of Cyber 2026",
+      "issuer": "TryHackMe",
+      "status": "COMPLETED",
+      "accent": "green",
+      "note": "Confirm completion before publish"
+    },
+    {
+      "title": "Google Cloud Arcade Achievements",
+      "issuer": "Google Cloud Skills Boost",
+      "status": "ACHIEVEMENT",
+      "accent": "violet",
+      "note": "Confirm exact badge/game count"
+    }
+  ],
+  "tagline": [
+    "LEARN.",
+    "BUILD.",
+    "SECURE."
+  ],
+  "motto": "Every packet tells a story. Every log leaves a trace.",
+  "ticker": "WIRESHARK · NMAP · BURP SUITE · SPLUNK · WAZUH · LINUX · PYTHON · FASTAPI · OCI · TCP/IP · DNS · FIREWALLS · SOC OPS · ",
+  "social": {
+    "github": "https://github.com/mohd-ibrahim-prog",
+    "linkedin": "",
+    "email": "",
+    "tryhackme": ""
+  }
+}
