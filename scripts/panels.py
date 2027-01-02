@@ -221,7 +221,7 @@ def icon_color(t, hexc, theme_name):
 
 
 def chip_width(name, has_icon):
-    return round(len(name) * 7.6 + (40 if has_icon else 32), 1)
+    return round(len(name) * 8.4 + (42 if has_icon else 34), 1)
 
 
 def image_data_uri(filename):
@@ -310,9 +310,9 @@ def window_frame(t, w, h, title, right=""):
     ]
     for k, c in enumerate(["#ff5f57", "#febc2e", "#28c840"]):
         o.append(f'<circle cx="{24 + k * 16}" cy="24" r="5" fill="{c}"/>')
-    o.append(T(84, 28, title, 12, t["green"], MONO, 600))
+    o.append(T(84, 29, title, 13.5, t["green"], MONO, 600))
     if right:
-        o.append(T(w - 24, 28, right, 10.5, t["faint"], MONO, 700, 'text-anchor="end" letter-spacing="1.2"'))
+        o.append(T(w - 24, 29, right, 11.5, t["faint"], MONO, 700, 'text-anchor="end" letter-spacing="1.1"'))
     # Subtle corner accent ticks
     o.append(f'<path d="M16 1h28M1 16v28M{w - 44} 1h28M{w - 1} 16v28" fill="none" stroke="{t["cyan"]}" stroke-opacity=".55" stroke-width="1.5"/>')
     return "".join(o)
@@ -434,11 +434,11 @@ def build_hero(t, theme_name, profile, data):
     o.append(f'<line x1="14" y1="58" x2="1186" y2="58" stroke="{t["frame"]}"/>')
     for k, c in enumerate(["#ff5f57", "#febc2e", "#28c840"]):
         o.append(f'<circle cx="{42 + k * 18}" cy="36" r="5" fill="{c}"/>')
-    o.append(T(106, 40, f"{profile['prompt']}:~# ./profile --hologram", 12, t["green"], MONO, 600))
+    o.append(T(106, 40, f"{profile['prompt']}:~# ./profile --hologram", 13.5, t["green"], MONO, 600))
     # Subtle top-right live status indicator (matching ALMADADALI elegance)
-    o.append(f'<circle cx="964" cy="36" r="4" fill="{t["green"]}" class="ping"/>')
-    o.append(f'<circle cx="964" cy="36" r="4" fill="{t["green"]}"/>')
-    o.append(T(978, 40, profile["status"], 10.5, t["sub"], MONO, 700, 'letter-spacing="1.5"'))
+    o.append(f'<circle cx="946" cy="36" r="4" fill="{t["green"]}" class="ping"/>')
+    o.append(f'<circle cx="946" cy="36" r="4" fill="{t["green"]}"/>')
+    o.append(T(960, 40, profile["status"], 11.5, t["sub"], MONO, 700, 'letter-spacing="1.4"'))
 
     # ---------------- Left: Atmospheric Holographic Portal (ONLY photo in README!) ----------------
     px, py, pr = 284, 306, 160
@@ -500,39 +500,39 @@ def build_hero(t, theme_name, profile, data):
     # Compact sleek portal label pill
     o.append(f'<rect x="176" y="498" width="216" height="28" rx="14" fill="{t["panel"]}" fill-opacity="0.86" stroke="{t["frame"]}"/>')
     o.append(f'<circle cx="196" cy="512" r="3.5" fill="{t["green"]}" class="pulse"/>')
-    o.append(T(290, 516, "HUD // VISUAL SCAN", 10, t["cyan"], MONO, 700, 'text-anchor="middle" letter-spacing="1.4"'))
+    o.append(T(290, 516, "HUD // VISUAL SCAN", 11, t["cyan"], MONO, 700, 'text-anchor="middle" letter-spacing="1.3"'))
 
     # ---------------- Right: Bold Cyber Mind Space Typography & Live Tiles ----------------
     rx = 532
     # Custom MI brand mark + portfolio eyebrow
     o.append(cyber_emblem(t, rx + 22, 106, 0.42))
-    o.append(T(rx + 52, 111, "CYBERSECURITY  ·  PORTFOLIO", 11.5, t["sub"], MONO, 700, 'letter-spacing="2.8"'))
+    o.append(T(rx + 52, 111, "CYBERSECURITY  ·  PORTFOLIO", 12.5, t["sub"], MONO, 700, 'letter-spacing="2.4"'))
 
     # Huge punchy display name
-    o.append(T(rx, 178, "MOHD IBRAHIM", 56, t["ink"], SANS, 900, 'letter-spacing="1.5"'))
+    o.append(T(rx, 178, "MOHD IBRAHIM", 56, t["ink"], SANS, 900, 'letter-spacing="1.4"'))
     o.append(f'<rect x="{rx}" y="194" width="180" height="3.5" rx="1.75" fill="url(#accent)"/>')
 
     # Role subtitle
-    o.append(T(rx, 224, "CYBERSECURITY  |  SOC OPERATIONS  |  INFORMATION TECHNOLOGY", 11.5, t["cyan"], MONO, 700, 'letter-spacing="1.3"'))
+    o.append(T(rx, 224, "CYBERSECURITY  |  SOC OPERATIONS  |  INFORMATION TECHNOLOGY", 12, t["cyan"], MONO, 700, 'letter-spacing="1.0"'))
 
     # Iconic 3-line neon tri-color motto (ALMADADALI visual rhythm, Mohd Ibrahim's OWN motto!)
     o.append(
-        f'<text x="{rx}" y="274" font-family="{SANS}" font-size="34" font-weight="900" fill="{t["ink"]}">'
+        f'<text x="{rx}" y="272" font-family="{SANS}" font-size="33" font-weight="900" fill="{t["ink"]}">'
         f'<tspan fill="{t["cyan"]}">Learn.</tspan></text>'
     )
     o.append(
-        f'<text x="{rx}" y="316" font-family="{SANS}" font-size="34" font-weight="900" fill="{t["ink"]}">'
+        f'<text x="{rx}" y="312" font-family="{SANS}" font-size="33" font-weight="900" fill="{t["ink"]}">'
         f'<tspan fill="{t["violet"]}">Build.</tspan></text>'
     )
     o.append(
-        f'<text x="{rx}" y="358" font-family="{SANS}" font-size="34" font-weight="900" fill="{t["ink"]}">'
+        f'<text x="{rx}" y="352" font-family="{SANS}" font-size="33" font-weight="900" fill="{t["ink"]}">'
         f'<tspan fill="{t["green"]}">Secure.</tspan></text>'
     )
-    o.append(f'<rect x="{rx + 146}" y="330" width="12" height="30" rx="2" fill="{t["cyan"]}" class="cur"/>')
+    o.append(f'<rect x="{rx + 141}" y="324" width="11" height="29" rx="2" fill="{t["cyan"]}" class="cur"/>')
 
     # Compact verified academic & focus line
-    o.append(T(rx, 396, "B.Tech IT Undergraduate @ IARE", 13.5, t["ink"], SANS, 700))
-    o.append(T(rx, 418, "Focus: SOC Operations · Network Security · Threat Detection", 12.5, t["sub"], MONO, 500))
+    o.append(T(rx, 392, "B.Tech IT Undergraduate @ IARE", 15.5, t["ink"], SANS, 700))
+    o.append(T(rx, 416, "Focus: SOC Operations · Network Security · Threat Detection", 13.5, t["sub"], MONO, 500))
 
     # 4 sleek translucent glassmorphic live stat tiles (real synced GitHub data)
     hero_tiles = [
@@ -550,20 +550,20 @@ def build_hero(t, theme_name, profile, data):
             f'<rect x="{tx}" y="{ty}" width="{tw}" height="{th}" rx="12" fill="{t["panel"]}" fill-opacity="{0.76 if t["glow"] else 0.90}" stroke="{t["frame"]}"/>'
             f'<rect x="{tx}" y="{ty}" width="{tw}" height="3" rx="1.5" fill="{c}"/>'
             f'<circle cx="{tx + tw - 16}" cy="{ty + 18}" r="3" fill="{c}" class="pulse"/>'
-            + T(tx + 16, ty + 45, val, 29, t["ink"], SANS, 900, f'id="{tid}" letter-spacing="-.5"')
-            + T(tx + 16, ty + 67, lab, 9.5, t["sub"], MONO, 700, 'letter-spacing="1.2"')
+            + T(tx + 16, ty + 45, val, 31, t["ink"], SANS, 900, f'id="{tid}" letter-spacing="-.5"')
+            + T(tx + 16, ty + 68, lab, 10.8, t["sub"], MONO, 700, 'letter-spacing="1.0"')
         )
 
     # Bottom glowing ticker bar
     o.append(f'<rect x="14" y="566" width="1172" height="60" fill="{t["bg0"]}" fill-opacity="{0.52 if t["glow"] else 0.65}"/>')
     o.append(f'<line x1="14" y1="566" x2="1186" y2="566" stroke="{t["frame"]}"/>')
-    o.append(f'<rect x="34" y="581" width="106" height="26" rx="13" fill="{t["tile"]}" stroke="{t["frame"]}"/>')
+    o.append(f'<rect x="34" y="581" width="108" height="26" rx="13" fill="{t["tile"]}" stroke="{t["frame"]}"/>')
     o.append(f'<circle cx="51" cy="594" r="3.5" fill="{t["green"]}" class="pulse"/>')
-    o.append(T(94, 598, "LIVE LAB", 9.5, t["green"], MONO, 700, 'text-anchor="middle" letter-spacing="1.3"'))
+    o.append(T(95, 598, "LIVE LAB", 10.5, t["green"], MONO, 700, 'text-anchor="middle" letter-spacing="1.2"'))
     ticker_str = profile["ticker"] + profile["ticker"]
     o.append(
         f'<g clip-path="url(#tick)"><g class="tick">'
-        + T(162, 598, ticker_str, 11.5, t["faint"], MONO, 600, 'letter-spacing="1.6"')
+        + T(164, 598.5, ticker_str, 12.5, t["faint"], MONO, 600, 'letter-spacing="1.4"')
         + "</g></g>"
     )
     o.append("</g>")  # end frame clip
@@ -578,7 +578,7 @@ def build_hero(t, theme_name, profile, data):
 # ------------------------------------------------------------------ panels
 
 def panel_about(t, profile):
-    h = 468
+    h = 508
     desc = " ".join(x for x in profile["about"] if x)
     o = [
         svg_head(W, h, f"About {profile['name']}", desc),
@@ -588,41 +588,41 @@ def panel_about(t, profile):
     ]
 
     # Right geometric emblem block
-    o.append(f'<circle cx="1032" cy="166" r="102" fill="{t["cyan"]}" opacity="{0.13 if t["glow"] else 0.06}" filter="url(#soft)"/>')
-    o.append(f'<g class="in" style="animation-delay:.2s">{cyber_emblem(t, 1032, 138, 1.05)}</g>')
+    o.append(f'<circle cx="1044" cy="170" r="102" fill="{t["cyan"]}" opacity="{0.13 if t["glow"] else 0.06}" filter="url(#soft)"/>')
+    o.append(f'<g class="in" style="animation-delay:.2s">{cyber_emblem(t, 1044, 142, 1.05)}</g>')
     o.append(
         f'<g class="up" style="animation-delay:.35s">'
-        + T(1032, 218, "B.TECH IT · IARE", 10.5, t["faint"], MONO, 700, 'text-anchor="middle" letter-spacing="2.8"')
-        + T(1032, 242, "CYBERSECURITY", 17, t["ink"], SANS, 800, 'text-anchor="middle" letter-spacing="2.2"')
-        + T(1032, 264, "SOC & NETWORKING", 11.5, t["cyan"], MONO, 600, 'text-anchor="middle" letter-spacing="1.4"')
+        + T(1044, 222, "B.TECH IT · IARE", 11.5, t["faint"], MONO, 700, 'text-anchor="middle" letter-spacing="2.2"')
+        + T(1044, 248, "CYBERSECURITY", 18.5, t["ink"], SANS, 800, 'text-anchor="middle" letter-spacing="2.0"')
+        + T(1044, 272, "SOC & NETWORKING", 12.5, t["cyan"], MONO, 600, 'text-anchor="middle" letter-spacing="1.2"')
         + "</g>"
     )
 
-    # Left bio text
+    # Left bio text (generous large sizing for easy reading on GitHub!)
     y = 84
-    o.append(f'<g class="in" style="animation-delay:.1s">' + T(32, y, "# whoami", 12.5, t["faint"], MONO, 600) + "</g>")
-    y += 34
-    o.append(f'<g class="up" style="animation-delay:.18s">' + T(32, y, profile["name"], 32, t["ink"], SANS, 900, 'letter-spacing="-.4"') + "</g>")
-    o.append(f'<rect class="grow" style="animation-delay:.45s" x="32" y="{y + 12}" width="110" height="3" rx="1.5" fill="url(#accent)"/>')
-    y += 42
+    o.append(f'<g class="in" style="animation-delay:.1s">' + T(32, y, "# whoami", 14.5, t["faint"], MONO, 600) + "</g>")
+    y += 40
+    o.append(f'<g class="up" style="animation-delay:.18s">' + T(32, y, profile["name"], 37, t["ink"], SANS, 900, 'letter-spacing="-.4"') + "</g>")
+    o.append(f'<rect class="grow" style="animation-delay:.45s" x="32" y="{y + 13}" width="124" height="3.5" rx="1.75" fill="url(#accent)"/>')
+    y += 46
     for k, line in enumerate(profile["about"]):
         if line:
-            o.append(f'<g class="up" style="animation-delay:{0.3 + k * 0.06:.2f}s">' + T(32, y, line, 14.5, t["sub"], SANS) + "</g>")
-        y += 23 if line else 11
+            o.append(f'<g class="up" style="animation-delay:{0.3 + k * 0.06:.2f}s">' + T(32, y, line, 17, t["sub"], SANS) + "</g>")
+        y += 26 if line else 12
 
-    # Three pillar cards
-    bx, by, bw, bh, gap = 24, 298, 376, 146, 12
+    # Three pillar cards (taller for crisp 16px bullet text)
+    bx, by, bw, bh, gap = 24, 318, 376, 166, 12
     for k, p in enumerate(profile["pillars"]):
         x = bx + k * (bw + gap)
         c = t[p["accent"]]
         o.append(
             f'<g class="up" style="animation-delay:{0.7 + k * 0.1:.2f}s">'
             f'<rect x="{x}" y="{by}" width="{bw}" height="{bh}" rx="12" fill="{t["tile"]}" stroke="{t["hair"]}"/>'
-            f'<rect x="{x}" y="{by + 16}" width="3.5" height="22" rx="1.75" fill="{c}"/>'
-            + T(x + 18, by + 32, f"{p['code']} / {p['title']}", 12, c, MONO, 700, 'letter-spacing="1.8"')
+            f'<rect x="{x}" y="{by + 16}" width="3.5" height="24" rx="1.75" fill="{c}"/>'
+            + T(x + 18, by + 34, f"{p['code']} / {p['title']}", 14, c, MONO, 700, 'letter-spacing="1.4"')
         )
         for j, it in enumerate(p["items"]):
-            o.append(T(x + 18, by + 62 + j * 22, "▸", 12, c, MONO, 700) + T(x + 34, by + 62 + j * 22, it, 13.5, t["ink"], SANS))
+            o.append(T(x + 18, by + 68 + j * 26, "▸", 14, c, MONO, 700) + T(x + 36, by + 68 + j * 26, it, 16, t["ink"], SANS))
         o.append("</g>")
 
     o.append("</svg>")
@@ -640,20 +640,20 @@ def panel_arsenal(t, theme_name, profile, icons):
             name, tier = item["name"], item["tier"]
             cw = chip_width(name, name in icons)
             if x + cw > inner_w - 36 and x > 0:
-                x, y = 0, y + 36
+                x, y = 0, y + 40
             rows.append((name, tier, x, y, cw))
             x += cw + 8
             total_tools += 1
-        layouts.append((g["title"], g["accent"], rows, y + 30))
+        layouts.append((g["title"], g["accent"], rows, y + 34))
 
     # 3 rows x 2 columns
     row_h = [
-        max(layouts[0][3], layouts[1][3]) + 66,
-        max(layouts[2][3], layouts[3][3]) + 66,
-        max(layouts[4][3], layouts[5][3]) + 66,
+        max(layouts[0][3], layouts[1][3]) + 68,
+        max(layouts[2][3], layouts[3][3]) + 68,
+        max(layouts[4][3], layouts[5][3]) + 68,
     ]
-    legend_y = 66
-    cards_y0 = 108
+    legend_y = 68
+    cards_y0 = 114
     h = cards_y0 + sum(row_h) + 2 * 12 + 24
 
     desc = "Technical arsenal honestly categorized into Used, Learning, and Explored tiers across OS, Networking, Security, Programming, Cloud, and Development."
@@ -665,9 +665,9 @@ def panel_arsenal(t, theme_name, profile, icons):
     ]
 
     # Honest proficiency tier legend strip
-    o.append(f'<rect x="24" y="{legend_y - 10}" width="{W - 48}" height="32" rx="10" fill="{t["tile"]}" stroke="{t["hair"]}"/>')
-    o.append(T(42, legend_y + 10, "PROFICIENCY KEY:", 10.5, t["faint"], MONO, 700, 'letter-spacing="1.5"'))
-    lx = 196
+    o.append(f'<rect x="24" y="{legend_y - 10}" width="{W - 48}" height="36" rx="10" fill="{t["tile"]}" stroke="{t["hair"]}"/>')
+    o.append(T(42, legend_y + 12.5, "PROFICIENCY KEY:", 12, t["faint"], MONO, 700, 'letter-spacing="1.2"'))
+    lx = 218
     tier_col_map = {
         "used": t["tier_used"],
         "learning": t["tier_learning"],
@@ -676,11 +676,11 @@ def panel_arsenal(t, theme_name, profile, icons):
     for leg in profile["arsenal_legend"]:
         tc = tier_col_map[leg["key"]]
         o.append(
-            f'<circle cx="{lx}" cy="{legend_y + 6}" r="4.5" fill="{tc}"/>'
-            + T(lx + 12, legend_y + 10, leg["label"], 10.5, tc, MONO, 700, 'letter-spacing="1.2"')
-            + T(lx + 12 + len(leg["label"]) * 8 + 10, legend_y + 10, f"({leg['desc']})", 10.5, t["sub"], SANS)
+            f'<circle cx="{lx}" cy="{legend_y + 8}" r="4.8" fill="{tc}"/>'
+            + T(lx + 12, legend_y + 12.5, leg["label"], 12, tc, MONO, 700, 'letter-spacing="1.0"')
+            + T(lx + 12 + len(leg["label"]) * 8.6 + 10, legend_y + 12.5, f"({leg['desc']})", 12, t["sub"], SANS)
         )
-        lx += 310
+        lx += 318
 
     # Render 2x3 category cards
     for k, (title, accent, rows, _) in enumerate(layouts):
@@ -693,28 +693,28 @@ def panel_arsenal(t, theme_name, profile, icons):
         o.append(
             f'<g class="up" style="animation-delay:{0.08 + k * 0.08:.2f}s">'
             f'<rect x="{gx}" y="{gy}" width="{inner_w}" height="{bh}" rx="12" fill="{t["tile"]}" stroke="{t["hair"]}"/>'
-            f'<rect x="{gx}" y="{gy + 15}" width="3.5" height="20" rx="1.75" fill="{c}"/>'
-            + T(gx + 18, gy + 30, title, 11.5, c, MONO, 700, 'letter-spacing="1.8"')
-            + T(gx + inner_w - 18, gy + 30, f"{len(rows):02d}", 11.5, t["faint"], MONO, 700, 'text-anchor="end"')
+            f'<rect x="{gx}" y="{gy + 15}" width="3.5" height="22" rx="1.75" fill="{c}"/>'
+            + T(gx + 18, gy + 31, title, 13.5, c, MONO, 700, 'letter-spacing="1.4"')
+            + T(gx + inner_w - 18, gy + 31, f"{len(rows):02d}", 13.5, t["faint"], MONO, 700, 'text-anchor="end"')
         )
         for name, tier, x, y, cw in rows:
             px, py = gx + 18 + x, gy + 48 + y
             tc = tier_col_map.get(tier, c)
             o.append(
-                f'<rect x="{px:.1f}" y="{py}" width="{cw:.1f}" height="28" rx="14" '
+                f'<rect x="{px:.1f}" y="{py}" width="{cw:.1f}" height="32" rx="16" '
                 f'fill="{t["panel"]}" stroke="{tc}" stroke-opacity="0.45"/>'
             )
             if name in icons:
                 ic = icons[name]
                 o.append(
-                    f'<path transform="translate({px + 9:.1f},{py + 7}) scale(.5833)" d="{ic["p"]}" '
+                    f'<path transform="translate({px + 10:.1f},{py + 9}) scale(.5833)" d="{ic["p"]}" '
                     f'fill="{icon_color(t, ic["h"], theme_name)}"/>'
-                    + T(round(px + 29, 1), py + 18.5, name, 12, t["ink"], MONO, 500)
+                    + T(round(px + 30, 1), py + 21, name, 13.5, t["ink"], MONO, 500)
                 )
             else:
                 o.append(
-                    f'<circle cx="{px + 13:.1f}" cy="{py + 14}" r="3.5" fill="{tc}"/>'
-                    + T(round(px + 23, 1), py + 18.5, name, 12, t["ink"], MONO, 500)
+                    f'<circle cx="{px + 14:.1f}" cy="{py + 16}" r="3.6" fill="{tc}"/>'
+                    + T(round(px + 25, 1), py + 21, name, 13.5, t["ink"], MONO, 500)
                 )
         o.append("</g>")
 
@@ -726,7 +726,7 @@ def panel_certs(t, profile):
     certs = profile.get("certifications", [])
     cols = 2
     rows_n = math.ceil(len(certs) / cols)
-    cw, ch, gap = 570, 96, 12
+    cw, ch, gap = 570, 112, 12
     h = 68 + rows_n * ch + (rows_n - 1) * gap + 24
 
     desc = "Certifications, simulations, and learning milestones with honest completion statuses."
@@ -740,17 +740,17 @@ def panel_certs(t, profile):
         x = 24 + (k % cols) * (cw + gap)
         y = 68 + (k // cols) * (ch + gap)
         c = t[cert["accent"]]
-        badge_w = max(92, len(cert["status"]) * 8.2 + 22)
+        badge_w = max(106, len(cert["status"]) * 8.6 + 24)
         o.append(
             f'<g class="up" style="animation-delay:{0.1 + k * 0.08:.2f}s">'
             f'<rect x="{x}" y="{y}" width="{cw}" height="{ch}" rx="12" fill="{t["tile"]}" stroke="{t["hair"]}"/>'
             f'<rect x="{x}" y="{y + 18}" width="3.5" height="{ch - 36}" rx="1.75" fill="{c}"/>'
-            + T(x + 20, y + 36, cert["title"], 15.5, t["ink"], SANS, 700)
-            + T(x + 20, y + 60, cert["issuer"], 12, t["sub"], MONO, 500)
-            + T(x + 20, y + 79, cert.get("note", ""), 10.5, t["faint"], SANS)
-            + f'<rect x="{x + cw - badge_w - 18:.1f}" y="{y + 34}" width="{badge_w:.1f}" height="24" rx="12" '
+            + T(x + 20, y + 38, cert["title"], 17, t["ink"], SANS, 700)
+            + T(x + 20, y + 66, cert["issuer"], 13.5, t["sub"], MONO, 500)
+            + T(x + 20, y + 90, cert.get("note", ""), 12, t["faint"], SANS)
+            + f'<rect x="{x + cw - badge_w - 18:.1f}" y="{y + 42}" width="{badge_w:.1f}" height="26" rx="13" '
               f'fill="{c}" fill-opacity="{0.16 if t["glow"] else 0.12}" stroke="{c}" stroke-opacity="0.55"/>'
-            + T(round(x + cw - badge_w / 2 - 18, 1), y + 50, cert["status"], 9.5, c, MONO, 700, 'text-anchor="middle" letter-spacing="1.1"')
+            + T(round(x + cw - badge_w / 2 - 18, 1), y + 59, cert["status"], 10.5, c, MONO, 700, 'text-anchor="middle" letter-spacing="1.0"')
             + "</g>"
         )
     o.append("</svg>")
@@ -791,14 +791,14 @@ def panel_stats(t, profile, data):
             f'<rect x="{x}" y="{y}" width="{tw_}" height="{th}" rx="11" fill="{t["tile"]}" stroke="{t["hair"]}"/>'
             f'<rect x="{x}" y="{y}" width="{tw_}" height="3" rx="1.5" fill="{c}"/>'
             f'<circle cx="{x + tw_ - 18}" cy="{y + 20}" r="3.5" fill="{c}"/>'
-            + T(x + 20, y + 54, val, 36, t["ink"], SANS, 900, 'letter-spacing="-.8"')
-            + T(x + 20, y + 78, lab, 10, t["sub"], MONO, 700, 'letter-spacing="1.4"')
+            + T(x + 20, y + 55, val, 38, t["ink"], SANS, 900, 'letter-spacing="-.8"')
+            + T(x + 20, y + 79, lab, 11.5, t["sub"], MONO, 700, 'letter-spacing="1.2"')
             + "</g>"
         )
 
     # Contribution heatmap (12 months)
     hy = y0 + 2 * th + gap + 36
-    o.append(T(24, hy, "CONTRIBUTION CALENDAR · LAST 12 MONTHS", 10.5, t["faint"], MONO, 700, 'letter-spacing="1.8"'))
+    o.append(T(24, hy, "CONTRIBUTION CALENDAR · LAST 12 MONTHS", 12, t["faint"], MONO, 700, 'letter-spacing="1.4"'))
     cell, cg = 12, 3
     gx, gy = 24, hy + 18
     if days:
@@ -839,7 +839,7 @@ def panel_stats(t, profile, data):
 
     # Top Languages panel
     lx, lw = 846, 330
-    o.append(T(lx, hy, "TOP LANGUAGES (PUBLIC REPOS)", 10.5, t["faint"], MONO, 700, 'letter-spacing="1.6"'))
+    o.append(T(lx, hy, "TOP LANGUAGES (PUBLIC REPOS)", 12, t["faint"], MONO, 700, 'letter-spacing="1.2"'))
     langs = data.get("languages") or []
     if langs:
         tot_share = sum(s for _, s, _ in langs) or 1.0
@@ -859,8 +859,8 @@ def panel_stats(t, profile, data):
             o.append(
                 f'<g class="in" style="animation-delay:{0.6 + k * 0.07:.2f}s">'
                 f'<circle cx="{x + 5}" cy="{y - 4}" r="5" fill="{col}"/>'
-                + T(x + 16, y, n, 12.5, t["ink"], SANS, 600)
-                + T(x + 156, y, f"{share * 100:.1f}%", 11.5, t["sub"], MONO, 500, 'text-anchor="end"')
+                + T(x + 16, y, n, 14, t["ink"], SANS, 600)
+                + T(x + 158, y, f"{share * 100:.1f}%", 13, t["sub"], MONO, 500, 'text-anchor="end"')
                 + "</g>"
             )
     else:
@@ -872,9 +872,9 @@ def panel_stats(t, profile, data):
 
 
 def panel_repo_card(t, r, k):
-    w, h = 586, 196
+    w, h = 586, 236
     accent_col = [t["cyan"], t["blue"], t["green"], t["violet"]][k % 4]
-    desc_lines = wrap_text(r.get("description") or "Repository on GitHub.", 62)[:2]
+    desc_lines = wrap_text(r.get("description") or "Repository on GitHub.", 62)[:3]
     o = [
         svg_head(w, h, f"{r['name']}", f"{r['name']}: {r.get('description', '')}"),
         base_defs(t),
@@ -887,36 +887,36 @@ def panel_repo_card(t, r, k):
 
     o.append(
         f'<g class="in">'
-        + T(24, 34, f"~/repos/{k + 1:02d}  ·  {r.get('tag', 'PROJECT')}", 10.5, accent_col, MONO, 700, 'letter-spacing="1.2"')
-        + T(w - 24, 34, r.get("status", "PUBLIC"), 9.5, t["green"], MONO, 700, 'text-anchor="end" letter-spacing="1.4"')
+        + T(24, 34, f"~/repos/{k + 1:02d}  ·  {r.get('tag', 'PROJECT')}", 11.5, accent_col, MONO, 700, 'letter-spacing="1.0"')
+        + T(w - 24, 34, r.get("status", "PUBLIC"), 11, t["green"], MONO, 700, 'text-anchor="end" letter-spacing="1.2"')
         + "</g>"
     )
-    o.append(f'<g class="up" style="animation-delay:.08s">' + T(24, 68, r["name"], 22, t["ink"], SANS, 800, 'letter-spacing="-.3"') + "</g>")
+    o.append(f'<g class="up" style="animation-delay:.08s">' + T(24, 68, r["name"], 24, t["ink"], SANS, 800, 'letter-spacing="-.3"') + "</g>")
     for j, line in enumerate(desc_lines):
-        o.append(f'<g class="up" style="animation-delay:{0.16 + j * 0.06:.2f}s">' + T(24, 96 + j * 20, line, 13.5, t["sub"], SANS) + "</g>")
+        o.append(f'<g class="up" style="animation-delay:{0.16 + j * 0.06:.2f}s">' + T(24, 98 + j * 21, line, 15, t["sub"], SANS) + "</g>")
 
     # Tech pills row (if provided)
     tx = 24
     for tech in (r.get("tech") or [])[:4]:
-        pw = len(tech) * 7.2 + 20
+        pw = len(tech) * 7.8 + 20
         o.append(
-            f'<rect x="{tx}" y="128" width="{pw:.1f}" height="21" rx="10.5" fill="{t["tile"]}" stroke="{t["hair"]}"/>'
-            + T(round(tx + pw / 2, 1), 142, tech, 10, t["sub"], MONO, 600, 'text-anchor="middle"')
+            f'<rect x="{tx}" y="162" width="{pw:.1f}" height="24" rx="12" fill="{t["tile"]}" stroke="{t["hair"]}"/>'
+            + T(round(tx + pw / 2, 1), 178, tech, 11.2, t["sub"], MONO, 600, 'text-anchor="middle"')
         )
-        tx += pw + 6
+        tx += pw + 7
 
     fy = h - 18
-    o.append(f'<line x1="24" y1="{fy - 20}" x2="{w - 24}" y2="{fy - 20}" stroke="{t["hair"]}"/>')
+    o.append(f'<line x1="24" y1="{fy - 22}" x2="{w - 24}" y2="{fy - 22}" stroke="{t["hair"]}"/>')
     x = 24
     if r.get("language"):
         o.append(
-            f'<circle cx="{x + 5}" cy="{fy - 4}" r="4.5" fill="{r.get("color", accent_col)}"/>'
-            + T(x + 15, fy, r["language"], 12, t["ink"], SANS, 600)
+            f'<circle cx="{x + 5}" cy="{fy - 4.5}" r="5" fill="{r.get("color", accent_col)}"/>'
+            + T(x + 16, fy, r["language"], 13, t["ink"], SANS, 600)
         )
-        x += 34 + len(r["language"]) * 7.6
-    o.append(T(x, fy, f"★ {r.get('stars', 0)}", 11.5, t["amber"], MONO, 700))
-    o.append(T(x + 54, fy, f"⑂ {r.get('forks', 0)}", 11.5, t["sub"], MONO, 700))
-    o.append(T(w - 24, fy, "INSPECT →", 10.5, t["cyan"], MONO, 700, 'text-anchor="end" letter-spacing="1.6"'))
+        x += 36 + len(r["language"]) * 8.2
+    o.append(T(x, fy, f"★ {r.get('stars', 0)}", 12.5, t["amber"], MONO, 700))
+    o.append(T(x + 56, fy, f"⑂ {r.get('forks', 0)}", 12.5, t["sub"], MONO, 700))
+    o.append(T(w - 24, fy, "INSPECT →", 11.5, t["cyan"], MONO, 700, 'text-anchor="end" letter-spacing="1.4"'))
     o.append("</svg>")
     return "".join(o)
 
@@ -1045,8 +1045,8 @@ def panel_snake(t, profile, data):
     for lab, val, col in chips:
         o.append(
             f'<circle cx="{cx + 5}" cy="{fy + 8}" r="4" fill="{col}"/>'
-            + T(cx + 16, fy + 12, f"{lab}:", 10.5, t["sub"], MONO, 700, 'letter-spacing="1"')
-            + T(cx + 16 + len(lab) * 7.2 + 16, fy + 12, val, 12, t["ink"], MONO, 700)
+            + T(cx + 16, fy + 12, f"{lab}:", 11.5, t["sub"], MONO, 700, 'letter-spacing="0.8"')
+            + T(cx + 16 + len(lab) * 8.0 + 14, fy + 12, val, 13.5, t["ink"], MONO, 700)
         )
         cx += 215
 
@@ -1077,16 +1077,16 @@ def panel_footer(t, profile):
     for k, word in enumerate(profile["tagline"]):
         o.append(
             f'<g class="up" style="animation-delay:{0.2 + k * 0.12:.2f}s">'
-            + T(x, 108 + k * 33, word, 28, colors[k % len(colors)], SANS, 900, 'letter-spacing="2.2"')
+            + T(x, 108 + k * 34, word, 30, colors[k % len(colors)], SANS, 900, 'letter-spacing="2.0"')
             + "</g>"
         )
 
     o.append(f'<line x1="510" y1="74" x2="510" y2="180" stroke="{t["hair"]}"/>')
     o.append(
         f'<g class="in" style="animation-delay:.55s">'
-        + T(548, 104, profile["motto"], 17, t["ink"], SANS, 700)
-        + T(548, 134, "Mohd Ibrahim  ·  B.Tech Information Technology @ IARE", 12.5, t["sub"], MONO, 500)
-        + T(548, 160, "github.com/mohd-ibrahim-prog", 12.5, t["cyan"], MONO, 600)
+        + T(548, 104, profile["motto"], 19, t["ink"], SANS, 700)
+        + T(548, 136, "Mohd Ibrahim  ·  B.Tech Information Technology @ IARE", 14, t["sub"], MONO, 500)
+        + T(548, 164, "github.com/mohd-ibrahim-prog", 14, t["cyan"], MONO, 600)
         + "</g>"
     )
     o.append("</svg>")
