@@ -1,0 +1,58 @@
+name: Refresh Profile Panels
+
+on:
+  schedule:
+    # Daily at 02:17 UTC (staggered away from profile-3d.yml at 18:00 UTC)
+    - cron: "17 2 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/panels.py"
+      - "assets/profile.json"
+      - "assets/icons.json"
+      - ".github/workflows/profile.yaml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-panels
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    name: Build & Sync Profile SVGs
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Generate hero and panel SVGs
+        env:
+          # Uses default least-privilege GITHUB_TOKEN.
+          # Optional: add a read-only fine-grained token as PROFILE_TOKEN if you want pinned/private counts.
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python scripts/panels.py .
+
+      - name: Commit and push if updated
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add assets/*.svg assets/data.json dark.svg light.svg README.md
+          if git diff --cached --quiet; then
+            echo "No panel changes to commit."
+          else
+            git commit -m "chore: refresh profile panels"
+            git pull --rebase origin main
+            git push
+          fi

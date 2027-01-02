@@ -1,226 +1,158 @@
-
 <div align="center">
 
-<!-- HEADER -->
-<img src="https://capsule-render.vercel.app/api?type=venom&height=220&color=0:050816,50:102A43,100:00E5FF&text=MOHD%20IBRAHIM&fontColor=FFFFFF&fontSize=55&fontAlignY=45&animation=fadeIn&desc=CYBERSECURITY%20%7C%20INFORMATION%20TECHNOLOGY&descAlignY=65&descSize=17" width="100%" />
-
-<br/>
-
-<!-- PROFILE PHOTO -->
-<img src="./ibrahim-cyber.webp" width="280" alt="Mohd Ibrahim - Cybersecurity Profile"/>
-
-<br/>
-
-<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=19&duration=2800&pause=900&color=00E5FF&center=true&vCenter=true&width=750&lines=Cybersecurity+Enthusiast+%F0%9F%94%90;Exploring+SOC+%26+Threat+Detection;Networking+%7C+Linux+%7C+Security;Learning+by+Building+%26+Breaking;Building+a+More+Secure+Digital+World" />
-
-<br/>
-
-**Learn the Attack. Understand the Threat. Build the Defence.**
-
-<br/>
-
-<img src="https://img.shields.io/badge/Focus-Cybersecurity-00E5FF?style=for-the-badge"/>
-<img src="https://img.shields.io/badge/Role-IT%20Undergraduate-7B61FF?style=for-the-badge"/>
-<img src="https://img.shields.io/badge/Status-Open%20to%20Internships-00C853?style=for-the-badge"/>
-
-</div>
-
----
-
-## 👨‍💻 WHO AM I?
-
-```bash
-┌──(ibrahim㉿cyber-space)-[~]
-└─$ whoami
-
-Mohd Ibrahim
-```
-
-I'm a **B.Tech Information Technology student at the Institute of Aeronautical Engineering (IARE)**, passionate about cybersecurity, networking and information security.
-
-- 🔐 Exploring Cybersecurity and Information Security.
-- 🛡️ Interested in SOC Operations, Threat Detection and Incident Response.
-- 🐧 Practising Linux, Networking and System Security.
-- 🌐 Exploring Web Application and Network Security.
-- ☁️ OCI Certified Architect Associate.
-- 💻 Building practical projects and strengthening technical skills.
-- 🎯 Working towards a cybersecurity internship and a career in security.
-
-**My philosophy:** Consistent learning, hands-on practice and continuous improvement.
-
----
-
-## ⚔️ TECHNICAL ARSENAL
-
-### Operating Systems & Networking
-
-<p>
-<img src="https://skillicons.dev/icons?i=linux,ubuntu,kali,windows&theme=dark"/>
-</p>
-
-### Security & Monitoring
-
-<p>
-<img src="https://img.shields.io/badge/Wireshark-1679A7?style=for-the-badge&logo=wireshark&logoColor=white"/>
-<img src="https://img.shields.io/badge/Nmap-2C3E50?style=for-the-badge"/>
-<img src="https://img.shields.io/badge/Burp%20Suite-FF6633?style=for-the-badge&logo=burpsuite&logoColor=white"/>
-<img src="https://img.shields.io/badge/Splunk-000000?style=for-the-badge&logo=splunk&logoColor=white"/>
-<img src="https://img.shields.io/badge/Wazuh-4A90E2?style=for-the-badge"/>
-<img src="https://img.shields.io/badge/Metasploit-2596CD?style=for-the-badge"/>
-</p>
-
-### Programming & Development
-
-<p>
-<img src="https://skillicons.dev/icons?i=python,bash,java,html,css,js,git,github,docker&theme=dark"/>
-</p>
-
-### Cloud & Platforms
-
-<p>
-<img src="https://skillicons.dev/icons?i=aws,azure,gcp,mysql&theme=dark"/>
-</p>
-
----
-
-## 🚀 FEATURED PROJECTS
-
-<table>
-<tr>
-<td width="50%">
-
-### 🔐 CareerProof AI
-
-AI-powered career readiness platform.
-
-- Resume building
-- Job matching
-- Skill analysis
-- Career planning
-
-**Tech:** Next.js, TypeScript, FastAPI
-
-<a href="https://github.com/mohd-ibrahim-prog/CareerProof-AI">Explore Project →</a>
-
-</td>
-<td width="50%">
-
-### 🌱 Plant Disease Detection
-
-AI-powered plant disease analysis system.
-
-- CNN-based classification
-- Image quality validation
-- Confidence-aware predictions
-- Mobile-friendly interface
-
-**Tech:** Python, Machine Learning
-
-<a href="https://github.com/mohd-ibrahim-prog/Plant-Disease-Detection-Capstone">Explore Project →</a>
-
-</td>
-</tr>
-<tr>
-<td width="50%">
-
-### 📊 Log Analyzer
-
-Security-focused log analysis project.
-
-- Log analysis
-- Suspicious activity investigation
-- Security event exploration
-
-**Tech:** HTML and related web technologies
-
-<a href="https://github.com/mohd-ibrahim-prog/log-analyzer">Explore Project →</a>
-
-</td>
-<td width="50%">
-
-### ☁️ Cloud & Development
-
-Exploring cloud infrastructure and development through practical projects and hands-on learning.
-
-**Focus:** OCI, AWS, Azure and DevOps.
-
-</td>
-</tr>
-</table>
-
----
-
-## 🏆 CERTIFICATIONS & ACHIEVEMENTS
-
-- ☁️ Oracle Cloud Infrastructure Certified Architect Associate.
-- 🔐 Certified Network Security Fundamentals (CNSF).
-- 📚 Google Cybersecurity Professional Certificate – In Progress.
-- 💼 Deloitte Cyber Job Simulation.
-- 💻 JPMorgan Chase Advanced Software Engineering Virtual Experience.
-- 🎯 TryHackMe Advent of Cyber 2026 – Completed.
-- 🛡️ SOC Analyst Bootcamp – Completed.
-- 🚀 Google Cloud Arcade – 100 Skill Badges & 45+ Arcade Games.
-
----
-
-## 📊 GITHUB STATISTICS
-
-<div align="center">
-
-<img width="49%" src="https://github-readme-stats.vercel.app/api?username=mohd-ibrahim-prog&show_icons=true&theme=tokyonight&hide_border=true&rank_icon=github"/>
-
-<img width="49%" src="https://github-readme-stats.vercel.app/api/top-langs/?username=mohd-ibrahim-prog&layout=compact&theme=tokyonight&hide_border=true"/>
+<!-- HERO: ANIMATED HOLOGRAPHIC HUD BANNER (DARK / LIGHT) -->
+<a href="https://github.com/mohd-ibrahim-prog">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="./light.svg">
+    <img src="./dark.svg" width="100%" alt="Mohd Ibrahim — Cybersecurity, SOC Operations and Information Technology portfolio banner with animated holographic HUD portrait">
+  </picture>
+</a>
 
 <br/><br/>
 
-<img width="85%" src="https://streak-stats.demolab.com?user=mohd-ibrahim-prog&theme=tokyonight&hide_border=true"/>
+<!-- SOCIAL & PROFILE BADGES -->
+<a href="https://github.com/mohd-ibrahim-prog">
+  <img src="https://img.shields.io/badge/GitHub-mohd--ibrahim--prog-0a142c?style=for-the-badge&logo=github&logoColor=00e5ff" alt="GitHub"/>
+</a>
+<img src="https://img.shields.io/badge/Focus-Cybersecurity%20%7C%20SOC-0a142c?style=for-the-badge&logo=hackthebox&logoColor=00e5ff" alt="Focus: Cybersecurity and SOC"/>
+<img src="https://img.shields.io/badge/Education-B.Tech%20IT%20%40%20IARE-0a142c?style=for-the-badge&logo=linux&logoColor=3b82f6" alt="B.Tech IT at IARE"/>
+<img src="https://img.shields.io/badge/Status-Open%20to%20Internships-0a142c?style=for-the-badge&logo=shield&logoColor=10f5a0" alt="Open to Internships"/>
+
+<!-- Add verified links below when ready:
+<a href="https://www.linkedin.com/in/YOUR-HANDLE/"><img src="https://img.shields.io/badge/LinkedIn-0a142c?style=for-the-badge&logo=linkedin&logoColor=0A66C2" alt="LinkedIn"/></a>
+<a href="https://tryhackme.com/p/YOUR-HANDLE"><img src="https://img.shields.io/badge/TryHackMe-0a142c?style=for-the-badge&logo=tryhackme&logoColor=212C42" alt="TryHackMe"/></a>
+<a href="mailto:YOUR-EMAIL"><img src="https://img.shields.io/badge/Email-0a142c?style=for-the-badge&logo=gmail&logoColor=00e5ff" alt="Email"/></a>
+-->
 
 </div>
 
----
+<br/>
 
-## 🌌 MY 3D CONTRIBUTION UNIVERSE
+<!-- HOLOGRAPHIC FACE-SCAN GIF SHOWCASE (GUARANTEED ANIMATION ON ALL CLIENTS) -->
+<table>
+  <tr>
+    <td width="38%" align="center" valign="middle">
+      <img src="./assets/ibrahim-face-scan.gif" width="260" alt="Mohd Ibrahim — Animated holographic visual HUD portrait scan"/>
+      <br/>
+      <sub><code>VISUAL HUD ANIMATION · NOT BIOMETRIC AUTH</code></sub>
+    </td>
+    <td width="62%" valign="middle">
+
+```console
+┌──(ibrahim@sec-lab)-[~]
+└─$ whoami
+Mohd Ibrahim — B.Tech IT Undergraduate @ IARE
+
+┌──(ibrahim@sec-lab)-[~]
+└─$ cat objective.txt
+Aspiring SOC & Cybersecurity Analyst focused on
+network security, threat detection, log analysis,
+and defensive engineering through hands-on practice.
+```
+
+- **Current Focus:** SOC Operations, Network Security, Threat Detection & Incident Response basics.
+- **Hands-On Lab Track:** Linux, TCP/IP, Packet/Log Analysis, Web Security & Cloud Fundamentals.
+- **Cloud Credential:** Oracle Cloud Infrastructure Certified Architect Associate.
+- **Approach:** Consistent learning, practical labs, and honest documentation of progress.
+
+    </td>
+  </tr>
+</table>
+
+<br/>
 
 <div align="center">
 
-<img src="./profile-3d-contrib/profile-green-animate.svg" width="100%" alt="Animated 3D GitHub Contribution Graph"/>
+<!-- ABOUT ME PANEL -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/about-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/about-light.svg">
+  <img src="./assets/about-dark.svg" width="100%" alt="About Mohd Ibrahim — B.Tech Information Technology student at IARE focused on cybersecurity, SOC operations, networking, and practical security engineering."/>
+</picture>
 
-</div>
+<br/><br/>
 
----
+<!-- TECHNICAL ARSENAL PANEL (WITH HONEST USED / LEARNING / EXPLORED TIERS) -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/arsenal-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/arsenal-light.svg">
+  <img src="./assets/arsenal-dark.svg" width="100%" alt="Technical Arsenal organized into Operating Systems, Networking, Security and Monitoring, Programming, Cloud Platforms, and Development with Used, Learning, and Explored tiers."/>
+</picture>
 
-## 📈 CONTRIBUTION ACTIVITY
+<br/><br/>
 
-<div align="center">
+<!-- FEATURED PROJECTS -->
+<h3>FEATURED PROJECTS</h3>
 
-<img src="https://github-readme-activity-graph.vercel.app/graph?username=mohd-ibrahim-prog&bg_color=0d1117&color=00e5ff&line=00e5ff&point=ffffff&area=true&hide_border=true" width="100%"/>
+<!-- REPOS:START (auto-synced by scripts/panels.py) -->
+<a href="https://github.com/mohd-ibrahim-prog/CareerProof-AI"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/repo-1-dark.svg"><img src="./assets/repo-1-light.svg" width="49%" alt="CareerProof-AI — Local career-readiness web app with resume builder, PDF export, rule-based job matcher, skill gap tracker, roadmaps and interview practice."></picture></a>
+<a href="https://github.com/mohd-ibrahim-prog/Plant-Disease-Detection-Capstone"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/repo-2-dark.svg"><img src="./assets/repo-2-light.svg" width="49%" alt="Plant-Disease-Detection-Capstone — CNN plant leaf analysis capstone (38 PlantVillage classes) with quality checks and accept/withhold reliability logic."></picture></a>
+<a href="https://github.com/mohd-ibrahim-prog/log-analyzer"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/repo-3-dark.svg"><img src="./assets/repo-3-light.svg" width="49%" alt="log-analyzer — Flask-based security log analyzer with file upload, high-risk event detection, report generation and SQLite analysis history."></picture></a>
+<a href="https://github.com/mohd-ibrahim-prog/AI-ML-Foundation"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/repo-4-dark.svg"><img src="./assets/repo-4-light.svg" width="49%" alt="AI-ML-Foundation — LeafGuard AI working local web prototype — CNN plant disease detection &amp; validation pipeline with confidence-aware predictions."></picture></a>
+<a href="https://github.com/mohd-ibrahim-prog/ai-ml-foundation-web"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/repo-5-dark.svg"><img src="./assets/repo-5-light.svg" width="49%" alt="ai-ml-foundation-web — Structured weekly AI/ML coursework covering dataset cleaning, linear regression modeling, and SMS spam text classification."></picture></a>
+<a href="https://github.com/mohd-ibrahim-prog/forage-midas"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/repo-6-dark.svg"><img src="./assets/repo-6-light.svg" width="49%" alt="forage-midas — JPMorgan Chase Advanced Software Engineering virtual experience repo built with Java, Spring Boot, Maven and Kafka integration."></picture></a>
+<!-- REPOS:END -->
 
-</div>
+<br/><br/>
 
----
+<!-- CERTIFICATIONS & ACHIEVEMENTS PANEL -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/certs-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/certs-light.svg">
+  <img src="./assets/certs-dark.svg" width="100%" alt="Certifications and Achievements including OCI Architect Associate, Google Cybersecurity Professional Certificate (in progress), Deloitte Cyber Job Simulation, JPMorgan Chase Forage experience, TryHackMe Advent of Cyber 2026, and Google Cloud Arcade."/>
+</picture>
 
-## 🤝 CONNECT WITH ME
+<br/><br/>
 
-<div align="center">
+<!-- GITHUB STATISTICS PANEL (100% REAL DATA, AUTO-REFRESHED DAILY) -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/stats-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/stats-light.svg">
+  <img src="./assets/stats-dark.svg" width="100%" alt="GitHub Statistics panel with live contributions, active days, streaks, repository count, 12-month contribution heatmap, and top languages."/>
+</picture>
+
+<br/><br/>
+
+<!-- EXISTING 3D CONTRIBUTION UNIVERSE (PRESERVED — DARK/LIGHT MATCHED) -->
+<h3>3D CONTRIBUTION UNIVERSE</h3>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./profile-3d-contrib/profile-night-green.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./profile-3d-contrib/profile-green-animate.svg">
+  <img src="./profile-3d-contrib/profile-night-green.svg" width="100%" alt="3D GitHub Contribution Graph"/>
+</picture>
+
+<!-- CONTRIBUTION SNAKE (Uncomment after .github/workflows/snake.yml creates the `output` branch)
+<br/><br/>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/mohd-ibrahim-prog/mohd-ibrahim-prog/output/snake-dark.svg">
+  <img src="https://raw.githubusercontent.com/mohd-ibrahim-prog/mohd-ibrahim-prog/output/snake.svg" width="100%" alt="Contribution snake animation"/>
+</picture>
+-->
+
+<br/><br/>
+
+<!-- CONNECT WITH ME -->
+<h3>CONNECT WITH ME</h3>
 
 <a href="https://github.com/mohd-ibrahim-prog">
-<img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white"/>
+  <img src="https://img.shields.io/badge/GitHub-mohd--ibrahim--prog-0a142c?style=for-the-badge&logo=github&logoColor=00e5ff" alt="Follow on GitHub"/>
 </a>
 
-<!-- Add your LinkedIn URL here when ready -->
+<br/><br/>
 
-</div>
+<!-- FUTURISTIC FOOTER PANEL -->
+<a href="https://github.com/mohd-ibrahim-prog">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/footer-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="./assets/footer-light.svg">
+    <img src="./assets/footer-dark.svg" width="100%" alt="LEARN. BUILD. SECURE. Every packet tells a story. Every log leaves a trace."/>
+  </picture>
+</a>
 
----
+<br/>
 
-<div align="center">
-
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:00E5FF,100:050816&height=120&section=footer"/>
-
-### 🔐 LEARN. BUILD. SECURE.
-
-**Every packet tells a story. Every log leaves a trace.**
-
-*Keep learning. Keep experimenting. Keep securing.*
+<sub>Built for continuous learning, defensive security practice, and open engineering.</sub>
 
 </div>
