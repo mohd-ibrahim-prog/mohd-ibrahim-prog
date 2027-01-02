@@ -1529,7 +1529,7 @@
   "pinned": [
     {
       "name": "CareerProof-AI",
-      "description": "Local career-readiness web app with resume builder, PDF export, rule-based job matcher, skill gap tracker, roadmaps and interview practice.",
+      "description": "Local career-readiness web app with resume builder, PDF export, rule-based job matcher, skill gap tracker and interview practice.",
       "stars": 0,
       "forks": 0,
       "language": "TypeScript",
@@ -1544,22 +1544,6 @@
       ]
     },
     {
-      "name": "Plant-Disease-Detection-Capstone",
-      "description": "CNN plant leaf analysis capstone (38 PlantVillage classes) with quality checks and accept/withhold reliability logic.",
-      "stars": 0,
-      "forks": 0,
-      "language": "Python",
-      "color": "#3572A5",
-      "tag": "AI / CAPSTONE",
-      "status": "SCOPE FINALIZATION",
-      "tech": [
-        "TensorFlow",
-        "Flask",
-        "CNN",
-        "OpenCV"
-      ]
-    },
-    {
       "name": "log-analyzer",
       "description": "Flask-based security log analyzer with file upload, high-risk event detection, report generation and SQLite analysis history.",
       "stars": 0,
@@ -1567,7 +1551,7 @@
       "language": "Python",
       "color": "#3572A5",
       "tag": "SECURITY TOOL",
-      "status": "IMPLEMENTED",
+      "status": "PUBLIC",
       "tech": [
         "Python",
         "Flask",
@@ -1592,34 +1576,18 @@
       ]
     },
     {
-      "name": "ai-ml-foundation-web",
-      "description": "Structured weekly AI/ML coursework covering dataset cleaning, linear regression modeling, and SMS spam text classification.",
+      "name": "EverWed",
+      "description": "Odoo-based Wedding Planning Management System streamlining client enquiries, vendors, scheduling, guests and financial reporting.",
       "stars": 0,
       "forks": 0,
-      "language": "Python",
-      "color": "#3572A5",
-      "tag": "ML LABS",
-      "status": "COURSEWORK",
+      "language": "TypeScript",
+      "color": "#3178c6",
+      "tag": "COLLAB / FORK",
+      "status": "FORK",
       "tech": [
-        "Python",
-        "Pandas",
-        "Scikit-learn"
-      ]
-    },
-    {
-      "name": "forage-midas",
-      "description": "JPMorgan Chase Advanced Software Engineering virtual experience repo built with Java, Spring Boot, Maven and Kafka integration.",
-      "stars": 0,
-      "forks": 0,
-      "language": "Java",
-      "color": "#b07219",
-      "tag": "VIRTUAL EXP",
-      "status": "FORAGE",
-      "tech": [
-        "Java",
-        "Spring",
-        "Kafka",
-        "Maven"
+        "TypeScript",
+        "Odoo",
+        "Web App"
       ]
     }
   ]
